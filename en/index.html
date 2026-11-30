@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavel Skiba — Video Editor. Portfolio</title>
+<meta name="description" content="Video editing for Reels, podcasts, sports, motion design, UGC and brand videos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0c; --bg2:#141416; --line:#26262a; --text:#f2f1ee; --muted:#8d8c88;
+    --accent:#d4ff3a; --accent-ink:#0b0b0c; --radius:18px;
+    --display:"Unbounded", system-ui, sans-serif; --body:"Manrope", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+
+  /* nav */
+  .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;mix-blend-mode:difference}
+  .logo{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:.02em}
+  .nav ul{display:flex;gap:26px;list-style:none;font-size:14px}
+  .nav a:hover{opacity:.6}
+  .nav a.lang{padding:4px 10px;border:1px solid currentColor;border-radius:999px;font-size:12px;letter-spacing:.06em}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden}
+  .hero-media{position:relative;height:min(88svh,56.25vw);min-height:360px;overflow:hidden;cursor:pointer;background:#000}
+  .hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(1.05);transition:filter .4s}
+  .hero-media:hover video{filter:brightness(.9)}
+  .hero-media::after{content:"";position:absolute;inset:-2px 0 -4px;background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,0) 16%,rgba(11,11,12,0) 70%,var(--bg) 97%);pointer-events:none}
+  .hero-in{position:relative;z-index:2;padding-top:34px;padding-bottom:72px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:22px}
+  .kicker i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  h1{font-family:var(--display);font-weight:900;font-size:clamp(40px,8.4vw,132px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
+  h1 span{color:var(--accent)}
+  .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-top:32px;flex-wrap:wrap}
+  .hero-row p{max-width:520px;color:#cfcdc7;font-size:18px}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;transition:transform .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid #3a3a3f}
+  .btn svg{width:14px;height:14px}
+
+  /* marquee */
+  .marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--bg)}
+  .marquee-track{display:inline-flex;gap:48px;animation:mq 38s linear infinite;font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase}
+  .marquee-track span{display:inline-flex;align-items:center;gap:48px}
+  .marquee-track span::after{content:"✦";color:var(--accent);font-size:16px}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* sections */
+  section{padding:110px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+  .sec-num{font-family:var(--display);font-size:13px;color:var(--accent);letter-spacing:.1em;margin-bottom:12px}
+  h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,64px);line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+  .sec-head p{color:var(--muted);max-width:420px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .stat{background:var(--bg);padding:30px 26px}
+  .stat b{display:block;font-family:var(--display);font-size:clamp(30px,3.6vw,48px);font-weight:700;line-height:1}
+  .stat span{color:var(--muted);font-size:14px;display:block;margin-top:10px}
+
+  /* channels */
+  .channels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ch{position:relative;padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);transition:border-color .25s,transform .25s;display:flex;flex-direction:column;gap:40px;min-height:200px}
+  .ch:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .ch-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  .channels + .ch-label{margin-top:34px}
+  .ch .yt{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+  .ch .yt svg{width:22px;height:22px}
+  .ch h3{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.1}
+  .ch p{color:var(--muted);font-size:14px;margin-top:8px}
+  .ch .arrow{position:absolute;top:24px;right:24px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
+  .ch:hover .arrow{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:rotate(-45deg)}
+
+  /* filters */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px;position:sticky;top:64px;z-index:20;padding:10px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+  .filters button{padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:#c9c7c2;transition:.2s}
+  .filters button:hover{border-color:#55555b}
+  .filters button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .filters button sup{font-size:10px;margin-left:4px;opacity:.6}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{position:relative;cursor:pointer;border-radius:var(--radius);overflow:hidden;background:var(--bg2);aspect-ratio:9/16;isolation:isolate}
+  .card.wide{grid-column:span 2;aspect-ratio:16/9;align-self:start}
+  .media{position:absolute;inset:0}
+  .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s}
+  .media video{opacity:0}
+  .card.playing .media video{opacity:1}
+  .card:hover .media img,.card:hover .media video{transform:scale(1.04)}
+  .card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 52%,rgba(0,0,0,.9) 100%);pointer-events:none;z-index:1}
+  .info{position:absolute;left:0;right:0;bottom:0;padding:18px;z-index:2}
+  .tag{position:absolute;top:14px;left:14px;z-index:2;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(11,11,12,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12)}
+  .dur{position:absolute;top:14px;right:14px;z-index:2;font-size:12px;padding:5px 9px;border-radius:999px;background:rgba(11,11,12,.6);backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+  .info h3{font-family:var(--display);font-size:17px;font-weight:700;line-height:1.15}
+  .info p{font-size:13px;color:#bdbbb6;margin-top:6px;line-height:1.4}
+  .card.wide .info{padding:24px}
+  .card.wide .info h3{font-size:24px}
+  .card.wide .info p{font-size:15px;max-width:520px}
+  .play{position:absolute;z-index:3;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;transform:scale(.6);opacity:0;transition:.25s}
+  .card:hover .play{transform:scale(1);opacity:1}
+  .play svg{width:20px;height:20px;margin-left:3px}
+  .card.hide{display:none}
+
+  .group-title{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;margin:34px 0 4px;padding-top:24px;border-top:1px solid var(--line)}
+  .group-title:first-child{margin-top:0;border-top:0;padding-top:0}
+  .group-title h4{font-family:var(--display);font-size:22px;font-weight:700;text-transform:uppercase}
+  .group-title span{color:var(--muted);font-size:14px}
+  .group-title.hide{display:none}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .svc{padding:30px;border:1px solid var(--line);border-radius:var(--radius)}
+  .svc b{font-family:var(--display);color:var(--accent);font-size:13px}
+  .svc h3{font-family:var(--display);font-size:21px;margin:18px 0 10px;line-height:1.15}
+  .svc p{color:var(--muted);font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .chips span{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:#cfcdc7}
+
+  /* prices */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+  .plan{display:flex;flex-direction:column;padding:30px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2)}
+  .plan.hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .plan-tag{align-self:flex-start;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:#cfcdc7}
+  .plan.hot .plan-tag{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .plan h3{font-family:var(--display);font-size:24px;line-height:1.15;margin:20px 0 18px}
+  .plan ul{list-style:none;display:grid;gap:10px;margin-bottom:26px}
+  .plan li{display:flex;align-items:center;gap:10px;font-size:15px;color:#d8d6d1}
+  .plan li svg{width:16px;height:16px;flex:none;color:var(--accent)}
+  .tiers{margin-top:auto;border-top:1px solid var(--line)}
+  .tier{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+  .tier span{color:var(--muted);font-size:14px}
+  .tier b{font-family:var(--display);font-size:22px;font-weight:700;white-space:nowrap}
+  .tier:first-child b{color:var(--accent)}
+  .plan.other p{color:var(--muted);font-size:15px;margin-bottom:26px}
+  .plan.other .btn{margin-top:auto;align-self:flex-start}
+  @media (max-width:1000px){.plans{grid-template-columns:1fr}}
+
+  /* contact */
+  .contact{text-align:center;padding:140px 0 120px;border-top:1px solid var(--line)}
+  .contact h2{font-size:clamp(40px,8vw,120px);line-height:.95}
+  .contact h2 span{color:var(--accent)}
+  .contact p{color:var(--muted);margin:26px auto 36px;max-width:520px;font-size:18px}
+  .contact .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  footer{display:flex;justify-content:space-between;padding:26px 28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(5,5,6,.94);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:40px 20px}
+  .lb.open{display:flex}
+  .lb-box{position:relative;display:flex;gap:32px;align-items:center;max-width:1280px;width:100%;justify-content:center}
+  .lb video{max-height:86vh;max-width:100%;border-radius:14px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .lb.vertical video{width:auto;height:86vh}
+  .lb-meta{max-width:320px}
+  .lb-meta .tag{position:static;display:inline-block;margin-bottom:16px}
+  .lb-meta h3{font-family:var(--display);font-size:28px;line-height:1.1}
+  .lb-meta p{color:#bdbbb6;margin-top:14px}
+  .lb.horizontal .lb-box{flex-direction:column;gap:18px}
+  .lb.horizontal video{width:min(1280px,100%);height:auto;max-height:78vh}
+  .lb.horizontal .lb-meta{max-width:900px;text-align:center}
+  .lb-close,.lb-nav{position:fixed;width:52px;height:52px;border-radius:50%;border:1px solid #333;display:grid;place-items:center;background:rgba(20,20,22,.8);transition:.2s;z-index:3}
+  .lb-close:hover,.lb-nav:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .lb-close{top:22px;right:22px}
+  .lb-prev{left:22px;top:50%;margin-top:-26px}
+  .lb-next{right:22px;top:50%;margin-top:-26px}
+  .lb svg{width:18px;height:18px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:820px){
+    .nav ul{display:flex;gap:0}
+    .nav ul li{display:none}
+    .nav ul li:has(.lang){display:block}
+    .nav{mix-blend-mode:normal;padding:14px 18px;background:rgba(11,11,12,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .wrap{padding:0 18px}
+    h2{font-size:clamp(28px,8.5vw,44px)}
+    .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;top:52px}
+    .filters::-webkit-scrollbar{display:none}
+    .filters button{flex:none;padding:8px 14px;font-size:13px}
+    .hero-row p{font-size:16px}
+    h1{white-space:normal}
+    .hero-media{height:56.25vw;min-height:220px;margin-top:56px}
+    .hero-in{padding-top:22px;padding-bottom:56px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .card.wide{grid-column:1/-1}
+    .channels,.services{grid-template-columns:1fr}
+    section{padding:80px 0}
+    .lb-box{flex-direction:column;gap:16px}
+    .lb.vertical video{height:72vh}
+    .lb-meta{text-align:center}
+    .lb-nav{display:none}
+    .info{padding:12px}
+    .info h3{font-size:13px;line-height:1.2}.info p{display:none}
+    .card.wide .info{padding:14px}
+    .card.wide .info h3{font-size:16px}
+    .card.wide .info p{display:block;font-size:12px;margin-top:4px}
+    .card .tag{display:none}
+    .dur{top:8px;right:8px;font-size:10px;padding:3px 7px}
+    .play{display:none}
+    .group-title{margin-top:22px;padding-top:18px;flex-wrap:wrap;gap:4px 10px}
+    .group-title h4{font-size:17px}
+    .group-title span{font-size:12px}
+    .stats{grid-template-columns:1fr}
+    .stat{padding:18px 20px;display:flex;align-items:baseline;gap:14px}
+    .stat b{font-size:26px;white-space:nowrap}
+    .stat span{margin-top:0;font-size:13px}
+    .marquee{padding:12px 0}
+    .marquee-track{font-size:15px;gap:28px}
+    .marquee-track span{gap:28px}
+    .marquee-track span::after{font-size:11px}
+    .sec-head{margin-bottom:26px}
+    .sec-head p{font-size:14px}
+    .ch{padding:20px;min-height:0;gap:22px}
+    .ch h3{font-size:19px}
+    .ch .arrow{top:16px;right:16px;width:32px;height:32px}
+    .svc{padding:22px}
+    .svc h3{font-size:18px;margin:12px 0 8px}
+    .svc p{font-size:14px}
+    .plan{padding:22px}
+    .plan h3{font-size:20px;margin:16px 0 14px}
+    .plan li{font-size:14px}
+    .tier{padding:11px 0}
+    .tier b{font-size:19px}
+    .plan-tag{font-size:10px;padding:5px 9px}
+    .btn{padding:13px 20px;font-size:14px}
+    .contact{padding:90px 0 80px}
+    .contact p{font-size:16px}
+    footer{flex-direction:column;gap:6px;padding:20px 18px}
+    .kicker{font-size:11px;letter-spacing:.1em;margin-bottom:16px}
+  }
+  @media (hover:none){.play{opacity:1;transform:scale(.8)}}
+  @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#top" class="logo">SKIBA / EDITING</a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#prices">Pricing</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a class="lang" href="../" hreflang="ru">RU</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-media" data-open="showreel" role="button" aria-label="Watch showreel with sound">
+    <video class="hero-video" src="../media/showreel.mp4" poster="../media/showreel.jpg" autoplay muted loop playsinline preload="auto"></video>
+  </div>
+  <div class="hero-in wrap">
+    <div class="kicker"><i></i> Editing · Reels · Podcasts · Motion design</div>
+    <h1>Pavel Skiba<span>.</span></h1>
+    <div class="hero-row">
+      <p>I edit Reels, podcasts, sports, brand videos, ads and UGC. I keep the pace, rhythm and attention — from the first frame to the last. Every client gets an individual approach.</p>
+      <div class="hero-btns">
+        <button class="btn" data-open="showreel"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>Showreel with sound</button>
+        <a class="btn ghost" href="#work">See my work ↓</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Reels</span><span>Podcasts</span><span>Sports</span><span>Motion design</span><span>UGC</span><span>Fashion</span><span>Music teasers</span><span>3D graphics</span>
+    <span>Reels</span><span>Podcasts</span><span>Sports</span><span>Motion design</span><span>UGC</span><span>Fashion</span><span>Music teasers</span><span>3D graphics</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>3 years</b><span>of video editing experience</span></div>
+      <div class="stat"><b>9:16 · 16:9</b><span>Reels and horizontal videos</span></div>
+      <div class="stat"><b>RU · EN</b><span>projects in Russian and English</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-num">01 — WORK</div><h2>Selected work</h2></div>
+      <p>This is just a small selection of my work.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="clients">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-num">02 — CLIENTS</div><h2>Who I work with</h2></div>
+      <p>YouTube channels and Instagram creators I have worked and keep working with.</p>
+    </div>
+    <div class="ch-label">YouTube</div>
+    <div class="channels">
+      <a class="ch reveal" href="https://youtube.com/@tsquad_basket" target="_blank" rel="noopener">
+        <span class="arrow">→</span>
+        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@tsquad_basket</div>
+        <div><h3>T-Squad</h3><p>Team of the Liga Stavok Media Basket league</p></div>
+      </a>
+      <a class="ch reveal" href="https://youtube.com/@basketball_journal" target="_blank" rel="noopener">
+        <span class="arrow">→</span>
+        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@basketball_journal</div>
+        <div><h3>Basketball Journal</h3><p>Basketball media channel</p></div>
+      </a>
+      <a class="ch reveal" href="https://youtube.com/@foot.journal" target="_blank" rel="noopener">
+        <span class="arrow">→</span>
+        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@foot.journal</div>
+        <div><h3>Foot Journal</h3><p>Football media channel</p></div>
+      </a>
+    </div>
+    <div class="ch-label">Instagram</div>
+    <div class="channels">
+      <a class="ch reveal" href="https://www.instagram.com/evshamardin/" target="_blank" rel="noopener">
+        <span class="arrow">→</span>
+        <div class="yt"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4fa3" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff4fa3"/></svg>@evshamardin</div>
+        <div><h3>evshamardin</h3><p>Instagram creator</p></div>
+      </a>
+      <a class="ch reveal" href="https://www.instagram.com/dunaev.nik/" target="_blank" rel="noopener">
+        <span class="arrow">→</span>
+        <div class="yt"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4fa3" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff4fa3"/></svg>@dunaev.nik</div>
+        <div><h3>dunaev.nik</h3><p>Instagram creator</p></div>
+      </a>
+      <a class="ch reveal" href="https://www.instagram.com/theskibap/" target="_blank" rel="noopener">
+        <span class="arrow">→</span>
+        <div class="yt"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4fa3" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff4fa3"/></svg>@theskibap</div>
+        <div><h3>theskibap</h3><p>My Instagram</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-num">03 — PRICING</div><h2>Pricing</h2></div>
+      <p>Prices are per Reel. The more Reels in a package, the lower the price of each one.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <div class="plan-tag">Fits everyone</div>
+        <h3>Reels “Basic”</h3>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cutting</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Removing pauses, slips and stutters</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sound design</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Infographics</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Subtitles</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transitions</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Up to 3 simple animations</li></ul>
+        <div class="tiers"><div class="tier"><span>1–9 Reels</span><b>$11</b></div><div class="tier"><span>10+ Reels</span><b>$10</b></div><div class="tier"><span>20+ Reels</span><b>$9</b></div></div>
+      </div>
+      <div class="plan reveal hot">
+        <div class="plan-tag">Professional editing</div>
+        <h3>Reels “Full Package”</h3>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Everything in Basic</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>B-roll</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Animations</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Animated footage</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Motion graphics</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Font pairing</li></ul>
+        <div class="tiers"><div class="tier"><span>1–9 Reels</span><b>$19</b></div><div class="tier"><span>10+ Reels</span><b>$18</b></div><div class="tier"><span>20+ Reels</span><b>$16</b></div></div>
+      </div>
+      <div class="plan other reveal">
+        <div class="plan-tag">Other formats</div>
+        <h3>Custom quote</h3>
+        <p>Horizontal videos, music snippets and other formats — pricing is discussed individually.</p>
+        <a class="btn" href="https://t.me/theskibap" target="_blank" rel="noopener">Discuss on Telegram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-num">04 — SERVICES</div><h2>What I do</h2></div>
+    </div>
+    <div class="services">
+      <div class="svc reveal"><b>01</b><h3>Podcast clips</h3><p>I find the strongest moments and turn them into dynamic Reels with animated subtitles and cutaways.</p></div>
+      <div class="svc reveal"><b>02</b><h3>Sports &amp; media basketball</h3><p>Highlights, interviews and behind-the-scenes in one rhythm — for YouTube Shorts and Reels.</p></div>
+      <div class="svc reveal"><b>03</b><h3>Advanced motion</h3><p>Kinetic typography, UI animation, 3D graphics and animated explainers on top of talking-head footage.</p></div>
+      <div class="svc reveal"><b>04</b><h3>UGC for creators &amp; brands</h3><p>Native English-language UGC for TikTok and Reels: word-by-word subtitles, product callouts, collages, freeze frames.</p><div class="chips"><span>GRWM</span><span>Unboxing</span><span>Beauty review</span><span>Lifestyle</span><span>Editorial collages</span><span>Moodboard</span><span>Talking head</span></div></div>
+      <div class="svc reveal"><b>05</b><h3>Brands &amp; music</h3><p>Fashion videos and music teasers: working with light, color and rhythm on the beat.</p></div>
+      <div class="svc reveal"><b>06</b><h3>Expert content</h3><p>Videos for experts and businesses: construction, renovation, detailing — clear, with graphics and subtitles.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let’s<br>edit it<span>.</span></h2>
+    <p>Tell me about your project — I’ll send ideas, timing and a quote.</p>
+    <div class="btns">
+      <a class="btn" href="https://t.me/theskibap" target="_blank" rel="noopener">Telegram @theskibap</a>
+      <a class="btn" href="https://wa.me/79213944193" target="_blank" rel="noopener">WhatsApp +7 921 394-41-93</a>
+      <a class="btn ghost" href="mailto:pavel.v.skiba@gmail.com">pavel.v.skiba@gmail.com</a>
+      <button class="btn ghost" data-open="showreel">Watch showreel again</button>
+    </div>
+  </div>
+</section>
+
+<footer><span>© 2026 Pavel Skiba · <a href="https://t.me/theskibap" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/79213944193" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:pavel.v.skiba@gmail.com">Email</a></span><span>Editing · Motion · Reels</span></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="lb-close" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-box">
+    <video id="lbVideo" controls playsinline></video>
+    <div class="lb-meta"><span class="tag" id="lbTag"></span><h3 id="lbTitle"></h3><p id="lbDesc"></p></div>
+  </div>
+</div>
+
+<script>
+const CATS = {
+  podcast:{name:"Podcasts", note:"Podcast clips"},
+  sport:{name:"Sports", note:"T-Squad · Liga Stavok Media Basket"},
+  brand:{name:"Brands & music", note:"Fashion and music teasers"},
+  motion:{name:"Advanced motion", note:"Reels with motion design"},
+  ugc:{name:"UGC", note:"For creators and brands: GRWM, unboxing, lifestyle"},
+  bizpsy:{name:"Business & psychology", note:"Reels for experts"},
+  detailing:{name:"Business & services", note:"Reels for companies and service providers"},
+  stroy:{name:"Construction", note:"Reels for construction companies: 3D graphics and explainers"}
+};
+const WORKS = [
+  {id:"showreel", cat:null, wide:true, title:"Showreel", desc:"General showreel: travel, food, sports, cinematic. Edited by me.", hidden:true},
+  {id:"podcast-1", cat:"podcast", title:"Podcast Reel", desc:"Clip with kinetic subtitles and cinematic cutaways."},
+  {id:"podcast-2", cat:"podcast", title:"Podcast Reel #2", desc:"Longer clip: guest dialogue, cutaways, emphasis in captions."},
+  {id:"tsquad-1", cat:"sport", title:"T-Squad · Reel", desc:"Player interviews, highlights, neon subtitles."},
+  {id:"tsquad-2", cat:"sport", title:"T-Squad · Highlights", desc:"Game moments and commentary in one rhythm."},
+  {id:"tsquad-3", cat:"sport", title:"T-Squad · Behind the scenes", desc:"Media basketball from the inside: team, emotions, channel style."},
+  {id:"anima-vestra", cat:"brand", wide:true, title:"Anima Vestra", desc:"Fashion video for a brand: movement, light and rhythm to the music."},
+  {id:"yasmi-teaser", cat:"brand", title:"YASMI — “Davai Zanovo 2”", desc:"Music teaser: cut to the beat, effects, frame collage."},
+  {id:"motion-oqla", cat:"motion", title:"Oqla · Paying for AI services", desc:"Talking head + animated cards, mascot, UI."},
+  {id:"motion-paper", cat:"motion", title:"Paper style: Agent Reach", desc:"Paper diorama, animated terminal, scene transitions."},
+  {id:"motion-gpt", cat:"motion", title:"Guide: ChatGPT connector", desc:"Step-by-step motion: interfaces, icons, animated steps."},
+  {id:"ugc-ton", cat:"ugc", title:"UGC · Love Generation: foundation wear test", desc:"Beauty Reel for a brand: hook, product close-ups, wear test, word-by-word subtitles."},
+  {id:"ugc-1", cat:"ugc", title:"UGC · Lifestyle, editorial", desc:"Lifestyle video: magazine typography, freeze frames, collages."},
+  {id:"ugc-2", cat:"ugc", title:"UGC · Beauty unboxing", desc:"Beauty product unboxing: product inserts, fast pace."},
+  {id:"ugc-grwm", cat:"ugc", title:"UGC · GRWM makeup", desc:"Get Ready With Me: 10-minute makeup, product callouts, word-by-word subtitles."},
+  {id:"ugc-moodboard", cat:"ugc", title:"UGC · Lifestyle, moodboard", desc:"Same footage, different look: moodboard collages and soft typography."},
+  {id:"expert-1", cat:"bizpsy", title:"Expert Reel", desc:"Word-by-word subtitles, meme inserts, emphasis."},
+  {id:"expert-2", cat:"bizpsy", title:"Expert Reel #2", desc:"Talking head with cutaways and animated captions."},
+  {id:"korea-flights", cat:"detailing", title:"Flights to Korea", desc:"Reel for a travel service: prices by city, bold titles, flags, word-by-word subtitles."},
+  {id:"detailing", cat:"detailing", title:"Car detailing studio", desc:"Business video: numbers, 3D titles, dynamic cuts."},
+  {id:"stroy-predoplata", cat:"stroy", title:"Renovation & prepayment", desc:"Story with 3D scenes: estimate, apartment plan, negotiations."},
+  {id:"stroy-fundament", cat:"stroy", title:"Choosing a foundation", desc:"Director interview + 3D cross-section of soil and house."},
+  {id:"stroy-poyas", cat:"stroy", title:"Bond beam & thermal bridges", desc:"3D visualization of structures over on-site footage."}
+];
+const ORDER = ["ugc","motion","detailing","sport","podcast","stroy","bizpsy","brand"];
+
+const grid = document.getElementById("grid");
+const filtersEl = document.getElementById("filters");
+const fmtDur = s => isFinite(s) ? Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0") : "";
+
+// previews autoplay muted while the card is on screen
+const previewIO = new IntersectionObserver(entries=>entries.forEach(e=>{
+  const card=e.target, v=card.querySelector("video");
+  if(e.isIntersecting && !card.classList.contains("hide")){
+    if(!v.src){ v.src=v.dataset.src; }
+    v.play().then(()=>card.classList.add("playing")).catch(()=>{});
+  } else { v.pause(); }
+}),{rootMargin:"0px",threshold:0.35});
+
+ORDER.forEach(cat=>{
+  const gt = document.createElement("div");
+  gt.className="group-title"; gt.dataset.cat=cat;
+  gt.innerHTML=`<h4>${CATS[cat].name}</h4><span>${CATS[cat].note}</span>`;
+  grid.appendChild(gt);
+  WORKS.filter(w=>w.cat===cat).forEach(w=>{
+    const el=document.createElement("article");
+    el.className="card reveal"+(w.wide?" wide":"");
+    el.dataset.cat=cat; el.dataset.id=w.id;
+    el.innerHTML=`<div class="media"><img src="../media/${w.id}.jpg" alt="${w.title}" loading="lazy"><video muted loop playsinline preload="none" data-src="../media/${w.id}.mp4"></video></div>
+      <div class="shade"></div><span class="tag">${CATS[cat].name}</span><span class="dur"></span>
+      <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></div>
+      <div class="info"><h3>${w.title}</h3><p>${w.desc}</p></div>`;
+    grid.appendChild(el);
+    const v=el.querySelector("video");
+    // duration from metadata
+    const probe=document.createElement("video"); probe.preload="metadata"; probe.src=`../media/${w.id}.mp4`;
+    probe.onloadedmetadata=()=>{el.querySelector(".dur").textContent=fmtDur(probe.duration); probe.removeAttribute("src"); probe.load();};
+    previewIO.observe(el);
+    el.addEventListener("click",()=>openLB(w.id));
+  });
+});
+
+// filters
+const counts = {}; WORKS.forEach(w=>{ if(w.cat) counts[w.cat]=(counts[w.cat]||0)+1 });
+const total = WORKS.filter(w=>w.cat).length;
+[["all","All work",total],...ORDER.map(c=>[c,CATS[c].name,counts[c]])].forEach(([k,label,n],i)=>{
+  const b=document.createElement("button"); b.innerHTML=`${label}<sup>${n}</sup>`; if(i===0) b.className="on";
+  b.onclick=()=>{
+    filtersEl.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    grid.querySelectorAll(".card,.group-title").forEach(el=>el.classList.toggle("hide", k!=="all" && el.dataset.cat!==k));
+    grid.querySelectorAll(".card").forEach(el=>el.classList.add("in"));
+  };
+  filtersEl.appendChild(b);
+});
+
+// lightbox
+const lb=document.getElementById("lb"), lbV=document.getElementById("lbVideo");
+let current=null;
+const playable = () => { const vis=[...grid.querySelectorAll(".card:not(.hide)")].map(c=>c.dataset.id); return vis; };
+function openLB(id){
+  const w=WORKS.find(x=>x.id===id); current=id;
+  lbV.src=`../media/${id}.mp4`; lbV.poster=`../media/${id}.jpg`;
+  document.getElementById("lbTag").textContent = w.cat?CATS[w.cat].name:"Showreel";
+  document.getElementById("lbTitle").textContent = w.title;
+  document.getElementById("lbDesc").textContent = w.desc;
+  lb.classList.toggle("horizontal", !!w.wide); lb.classList.toggle("vertical", !w.wide);
+  lb.classList.add("open"); document.body.style.overflow="hidden";
+  lbV.currentTime=0; lbV.play().catch(()=>{});
+  document.querySelector(".hero video").pause();
+}
+function closeLB(){ lb.classList.remove("open"); lbV.pause(); lbV.removeAttribute("src"); lbV.load(); document.body.style.overflow=""; document.querySelector(".hero video").play().catch(()=>{}); }
+function step(d){ const list=playable(); let i=list.indexOf(current); if(i<0) i=d>0?-1:0; openLB(list[(i+d+list.length)%list.length]); }
+document.getElementById("lbClose").onclick=closeLB;
+document.getElementById("lbPrev").onclick=()=>step(-1);
+document.getElementById("lbNext").onclick=()=>step(1);
+lb.addEventListener("click",e=>{ if(e.target===lb||e.target.classList.contains("lb-box")) closeLB(); });
+addEventListener("keydown",e=>{ if(!lb.classList.contains("open")) return; if(e.key==="Escape") closeLB(); if(e.key==="ArrowRight") step(1); if(e.key==="ArrowLeft") step(-1); });
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openLB(b.dataset.open));
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
