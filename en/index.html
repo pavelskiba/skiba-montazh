@@ -99,6 +99,11 @@
   .card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 52%,rgba(0,0,0,.9) 100%);pointer-events:none;z-index:1}
   .info{position:absolute;left:0;right:0;bottom:0;padding:18px;z-index:2}
   .tag{position:absolute;top:14px;left:14px;z-index:2;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(11,11,12,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12)}
+  .lvl{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:5px;font-family:var(--body);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px 5px 7px;border-radius:999px;line-height:1;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .lvl svg{width:10px;height:10px;flex:none}
+  .lvl-basic{color:#fff;background:rgba(11,11,12,.55);border:1px solid rgba(255,255,255,.55)}
+  .lvl-pro{color:#e8c46a;background:rgba(20,16,6,.6);border:1px solid rgba(232,196,106,.75);box-shadow:0 0 12px rgba(232,196,106,.18)}
+  .lvl-custom{color:#0b0b0c;background:#fff;border:1px solid #fff;letter-spacing:.06em}
   .dur{position:absolute;top:14px;right:14px;z-index:2;font-size:12px;padding:5px 9px;border-radius:999px;background:rgba(11,11,12,.6);backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
   .info h3{font-family:var(--display);font-size:17px;font-weight:700;line-height:1.15}
   .info p{font-size:13px;color:#bdbbb6;margin-top:6px;line-height:1.4}
@@ -203,8 +208,9 @@
     .card.wide .info{padding:14px}
     .card.wide .info h3{font-size:16px}
     .card.wide .info p{display:block;font-size:12px;margin-top:4px}
-    .card .tag{display:none}
     .dur{top:8px;right:8px;font-size:10px;padding:3px 7px}
+    .lvl{top:8px;left:8px;font-size:9px;padding:4px 7px 4px 6px;gap:4px}
+    .lvl svg{width:8px;height:8px}
     .play{display:none}
     .group-title{margin-top:22px;padding-top:18px;flex-wrap:wrap;gap:4px 10px}
     .group-title h4{font-size:17px}
@@ -364,13 +370,13 @@
     <div class="plans">
       <div class="plan reveal">
         <div class="plan-tag">Fits everyone</div>
-        <h3>Reels “Basic”</h3>
+        <h3>Reels BASIC</h3>
         <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cutting</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Removing pauses, slips and stutters</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sound design</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Infographics</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Subtitles</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transitions</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Up to 3 simple animations</li></ul>
         <div class="tiers"><div class="tier"><span>1–9 Reels</span><b>$11</b></div><div class="tier"><span>10+ Reels</span><b>$10</b></div><div class="tier"><span>20+ Reels</span><b>$9</b></div></div>
       </div>
       <div class="plan reveal hot">
         <div class="plan-tag">Professional editing</div>
-        <h3>Reels “Full Package”</h3>
+        <h3>Reels PRO</h3>
         <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Everything in Basic</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>B-roll</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Animations</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Animated footage</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Motion graphics</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Font pairing</li></ul>
         <div class="tiers"><div class="tier"><span>1–9 Reels</span><b>$19</b></div><div class="tier"><span>10+ Reels</span><b>$18</b></div><div class="tier"><span>20+ Reels</span><b>$16</b></div></div>
       </div>
@@ -427,8 +433,7 @@
 
 <script>
 const CATS = {
-  podcast:{name:"Podcasts", note:"Podcast clips"},
-  sport:{name:"Sports", note:"T-Squad · Liga Stavok Media Basket"},
+  show:{name:"Shows / podcasts", note:"T-Squad, the “Divan” show and podcast clips"},
   brand:{name:"Brands & music", note:"Fashion and music teasers"},
   motion:{name:"Advanced motion", note:"Reels with motion design"},
   ugc:{name:"UGC", note:"For creators and brands: GRWM, unboxing, lifestyle"},
@@ -438,11 +443,13 @@ const CATS = {
 };
 const WORKS = [
   {id:"showreel", cat:null, wide:true, title:"Showreel", desc:"General showreel: travel, food, sports, cinematic. Edited by me.", hidden:true},
-  {id:"podcast-1", cat:"podcast", title:"Podcast Reel", desc:"Clip with kinetic subtitles and cinematic cutaways."},
-  {id:"podcast-2", cat:"podcast", title:"Podcast Reel #2", desc:"Longer clip: guest dialogue, cutaways, emphasis in captions."},
-  {id:"tsquad-1", cat:"sport", title:"T-Squad · Reel", desc:"Player interviews, highlights, neon subtitles."},
-  {id:"tsquad-2", cat:"sport", title:"T-Squad · Highlights", desc:"Game moments and commentary in one rhythm."},
-  {id:"tsquad-3", cat:"sport", title:"T-Squad · Behind the scenes", desc:"Media basketball from the inside: team, emotions, channel style."},
+  {id:"divan-episode", cat:"show", wide:true, title:"“Divan” show · episode cut", desc:"Horizontal episode edit with T-Squad: guest dialogue, reactions, game cutaways."},
+  {id:"divan-reel", cat:"show", title:"“Divan” show · teaser Reel", desc:"Episode teaser: guest emotions, game footage, bold subtitles, call to watch the full episode."},
+  {id:"tsquad-1", cat:"show", title:"T-Squad · Reel", desc:"Player interviews, highlights, neon subtitles."},
+  {id:"tsquad-2", cat:"show", title:"T-Squad · Highlights", desc:"Game moments and commentary in one rhythm."},
+  {id:"tsquad-3", cat:"show", title:"T-Squad · Behind the scenes", desc:"Media basketball from the inside: team, emotions, channel style."},
+  {id:"podcast-1", cat:"show", title:"Podcast Reel", desc:"Clip with kinetic subtitles and cinematic cutaways."},
+  {id:"podcast-2", cat:"show", title:"Podcast Reel #2", desc:"Longer clip: guest dialogue, cutaways, emphasis in captions."},
   {id:"anima-vestra", cat:"brand", wide:true, title:"Anima Vestra", desc:"Fashion video for a brand: movement, light and rhythm to the music."},
   {id:"yasmi-teaser", cat:"brand", title:"YASMI — “Davai Zanovo 2”", desc:"Music teaser: cut to the beat, effects, frame collage."},
   {id:"motion-oqla", cat:"motion", title:"Oqla · Paying for AI services", desc:"Talking head + animated cards, mascot, UI."},
@@ -459,12 +466,22 @@ const WORKS = [
   {id:"expert-2", cat:"bizpsy", title:"Expert Reel #2", desc:"Talking head with cutaways and animated captions."},
   {id:"korea-flights", cat:"detailing", title:"Flights to Korea", desc:"Reel for a travel service: prices by city, bold titles, flags, word-by-word subtitles."},
   {id:"robots", cat:"detailing", title:"Robots and the future of work", desc:"Expert Reel: B-roll, animated icons, split screen, word-by-word subtitles."},
+  {id:"postquant", cat:"detailing", title:"Post-quantum cryptography", desc:"Expert Reel: B-roll, animated infographics, split screen, word-by-word subtitles."},
+  {id:"clinic-endolift", cat:"detailing", title:"Clinic · Endolift", desc:"Reel for an aesthetic clinic: patient story, procedure, result, subtitles."},
   {id:"detailing", cat:"detailing", title:"Car detailing studio", desc:"Business video: numbers, 3D titles, dynamic cuts."},
   {id:"stroy-predoplata", cat:"stroy", title:"Renovation & prepayment", desc:"Story with 3D scenes: estimate, apartment plan, negotiations."},
   {id:"stroy-fundament", cat:"stroy", title:"Choosing a foundation", desc:"Director interview + 3D cross-section of soil and house."},
   {id:"stroy-poyas", cat:"stroy", title:"Bond beam & thermal bridges", desc:"3D visualization of structures over on-site footage."}
 ];
-const ORDER = ["ugc","detailing","motion","sport","podcast","stroy","bizpsy","brand"];
+const LEVEL_BASIC = ["ugc-2","ugc-grwm","clinic-endolift","detailing"];
+const LEVEL_CUSTOM = ["anima-vestra","yasmi-teaser"];
+const LEVELS = {
+  PRO:{cls:"pro", label:"PRO", icon:'<svg viewBox="0 0 12 12"><path d="M6 1l1.5 3.2L11 4.6 8.4 7l.7 3.5L6 8.8 2.9 10.5 3.6 7 1 4.6l3.5-.4z" fill="currentColor"/></svg>'},
+  BASIC:{cls:"basic", label:"BASIC", icon:'<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'},
+  CUSTOM:{cls:"custom", label:"Custom", icon:'<svg viewBox="0 0 12 12"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}
+};
+const levelOf = id => LEVEL_CUSTOM.includes(id) ? LEVELS.CUSTOM : LEVEL_BASIC.includes(id) ? LEVELS.BASIC : LEVELS.PRO;
+const ORDER = ["ugc","detailing","motion","show","stroy","bizpsy","brand"];
 
 const grid = document.getElementById("grid");
 const filtersEl = document.getElementById("filters");
@@ -489,7 +506,7 @@ ORDER.forEach(cat=>{
     el.className="card reveal"+(w.wide?" wide":"");
     el.dataset.cat=cat; el.dataset.id=w.id;
     el.innerHTML=`<div class="media"><img src="../media/${w.id}.jpg" alt="${w.title}" loading="lazy"><video muted loop playsinline preload="none" data-src="../media/${w.id}.mp4"></video></div>
-      <div class="shade"></div><span class="tag">${CATS[cat].name}</span><span class="dur"></span>
+      <div class="shade"></div><span class="lvl lvl-${levelOf(w.id).cls}">${levelOf(w.id).icon}${levelOf(w.id).label}</span><span class="dur"></span>
       <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></div>
       <div class="info"><h3>${w.title}</h3><p>${w.desc}</p></div>`;
     grid.appendChild(el);

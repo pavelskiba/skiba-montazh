@@ -99,6 +99,11 @@
   .card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 52%,rgba(0,0,0,.9) 100%);pointer-events:none;z-index:1}
   .info{position:absolute;left:0;right:0;bottom:0;padding:18px;z-index:2}
   .tag{position:absolute;top:14px;left:14px;z-index:2;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(11,11,12,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12)}
+  .lvl{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:5px;font-family:var(--body);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px 5px 7px;border-radius:999px;line-height:1;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .lvl svg{width:10px;height:10px;flex:none}
+  .lvl-basic{color:#fff;background:rgba(11,11,12,.55);border:1px solid rgba(255,255,255,.55)}
+  .lvl-pro{color:#e8c46a;background:rgba(20,16,6,.6);border:1px solid rgba(232,196,106,.75);box-shadow:0 0 12px rgba(232,196,106,.18)}
+  .lvl-custom{color:#0b0b0c;background:#fff;border:1px solid #fff;letter-spacing:.06em}
   .dur{position:absolute;top:14px;right:14px;z-index:2;font-size:12px;padding:5px 9px;border-radius:999px;background:rgba(11,11,12,.6);backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
   .info h3{font-family:var(--display);font-size:17px;font-weight:700;line-height:1.15}
   .info p{font-size:13px;color:#bdbbb6;margin-top:6px;line-height:1.4}
@@ -203,8 +208,9 @@
     .card.wide .info{padding:14px}
     .card.wide .info h3{font-size:16px}
     .card.wide .info p{display:block;font-size:12px;margin-top:4px}
-    .card .tag{display:none}
     .dur{top:8px;right:8px;font-size:10px;padding:3px 7px}
+    .lvl{top:8px;left:8px;font-size:9px;padding:4px 7px 4px 6px;gap:4px}
+    .lvl svg{width:8px;height:8px}
     .play{display:none}
     .group-title{margin-top:22px;padding-top:18px;flex-wrap:wrap;gap:4px 10px}
     .group-title h4{font-size:17px}
@@ -364,13 +370,13 @@
     <div class="plans">
       <div class="plan reveal">
         <div class="plan-tag">Подойдёт любому</div>
-        <h3>Reels «Базовый»</h3>
+        <h3>Reels BASIC</h3>
         <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Нарезка</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Чистка от пауз, оговорок и заиканий</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Саунд-дизайн</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Инфографика</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Субтитры</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Переходы</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>До 3 лёгких анимаций</li></ul>
         <div class="tiers"><div class="tier"><span>1–9 рилсов</span><b>900 ₽</b></div><div class="tier"><span>от 10 рилсов</span><b>800 ₽</b></div><div class="tier"><span>от 20 рилсов</span><b>700 ₽</b></div></div>
       </div>
       <div class="plan reveal hot">
         <div class="plan-tag">Профессиональный монтаж</div>
-        <h3>Reels «Максимальная комплектация»</h3>
+        <h3>Reels PRO</h3>
         <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Всё из базового рилса</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>B-roll</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Анимации</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Анимированный видеоряд</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Моушен-анимации</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Комбинирование шрифтов</li></ul>
         <div class="tiers"><div class="tier"><span>1–9 рилсов</span><b>1 500 ₽</b></div><div class="tier"><span>от 10 рилсов</span><b>1 400 ₽</b></div><div class="tier"><span>от 20 рилсов</span><b>1 300 ₽</b></div></div>
       </div>
@@ -425,8 +431,7 @@
 
 <script>
 const CATS = {
-  podcast:{name:"Подкасты", note:"Нарезки из подкастов"},
-  sport:{name:"Спорт", note:"T-Squad · Лига Ставок Медиабаскет"},
+  show:{name:"Шоу / подкасты", note:"T-Squad, шоу «Диван» и нарезки подкастов"},
   brand:{name:"Бренды и музыка", note:"Fashion и музыкальные тизеры"},
   motion:{name:"Сложный моушен", note:"Рилсы с моушен-дизайном"},
   ugc:{name:"UGC", note:"Для западных блогеров: GRWM, распаковки, lifestyle"},
@@ -436,11 +441,13 @@ const CATS = {
 };
 const WORKS = [
   {id:"showreel", cat:null, wide:true, title:"Шоурил", desc:"Общий шоурил: травел, еда, спорт, кино. Монтировал сам.", hidden:true},
-  {id:"podcast-1", cat:"podcast", title:"Рилс из подкаста", desc:"Нарезка с кинетическими субтитрами и киновставками."},
-  {id:"podcast-2", cat:"podcast", title:"Рилс из подкаста #2", desc:"Длинная нарезка: диалог гостей, вставки, акценты в титрах."},
-  {id:"tsquad-1", cat:"sport", title:"T-Squad · рилс", desc:"Интервью игроков, хайлайты, неоновые субтитры."},
-  {id:"tsquad-2", cat:"sport", title:"T-Squad · хайлайты", desc:"Игровые моменты и комментарии — в одном ритме."},
-  {id:"tsquad-3", cat:"sport", title:"T-Squad · закулисье", desc:"Медиабаскет изнутри: команда, эмоции, стиль канала."},
+  {id:"divan-episode", cat:"show", wide:true, title:"Шоу «Диван» · фрагмент выпуска", desc:"Горизонтальный монтаж выпуска с T-Squad: диалог гостей, реакции, игровые вставки."},
+  {id:"divan-reel", cat:"show", title:"Шоу «Диван» · рилс-анонс", desc:"Анонс выпуска: эмоции гостей, игровые кадры, яркие субтитры, призыв смотреть полный выпуск."},
+  {id:"tsquad-1", cat:"show", title:"T-Squad · рилс", desc:"Интервью игроков, хайлайты, неоновые субтитры."},
+  {id:"tsquad-2", cat:"show", title:"T-Squad · хайлайты", desc:"Игровые моменты и комментарии — в одном ритме."},
+  {id:"tsquad-3", cat:"show", title:"T-Squad · закулисье", desc:"Медиабаскет изнутри: команда, эмоции, стиль канала."},
+  {id:"podcast-1", cat:"show", title:"Рилс из подкаста", desc:"Нарезка с кинетическими субтитрами и киновставками."},
+  {id:"podcast-2", cat:"show", title:"Рилс из подкаста #2", desc:"Длинная нарезка: диалог гостей, вставки, акценты в титрах."},
   {id:"anima-vestra", cat:"brand", wide:true, title:"Anima Vestra", desc:"Fashion-ролик для бренда: пластика, свет и ритм под музыку."},
   {id:"yasmi-teaser", cat:"brand", title:"YASMI — «Давай заново 2»", desc:"Тизер к треку: монтаж под бит, эффекты, коллаж кадров."},
   {id:"motion-oqla", cat:"motion", title:"Oqla · оплата ИИ-сервисов", desc:"Говорящая голова + анимированные карточки, маскот, UI."},
@@ -457,12 +464,22 @@ const WORKS = [
   {id:"expert-2", cat:"bizpsy", title:"Рилс для эксперта #2", desc:"Говорящая голова с вставками и анимированными титрами."},
   {id:"korea-flights", cat:"detailing", title:"Авиабилеты в Корею", desc:"Рилс для тревел-сервиса: цены по городам, яркие титры, флаги, субтитры по словам."},
   {id:"robots", cat:"detailing", title:"Роботы и работа будущего", desc:"Экспертный рилс: B-roll, анимированные иконки, сплит-экран, субтитры по словам."},
+  {id:"postquant", cat:"detailing", title:"Постквантовая криптография", desc:"Экспертный рилс: B-roll, анимированная инфографика, сплит-экран, субтитры по словам."},
+  {id:"clinic-endolift", cat:"detailing", title:"Клиника · эндолифт", desc:"Рилс для клиники косметологии: история пациентки, процедура, результат, субтитры."},
   {id:"detailing", cat:"detailing", title:"Детейлинг-студия", desc:"Ролик для бизнеса: цифры, 3D-титры, динамичные склейки."},
   {id:"stroy-predoplata", cat:"stroy", title:"Ремонт и предоплата", desc:"История с 3D-сценами: смета, план квартиры, переговоры."},
   {id:"stroy-fundament", cat:"stroy", title:"Какой фундамент выбрать", desc:"Интервью директора + 3D-разрез грунта и дома."},
   {id:"stroy-poyas", cat:"stroy", title:"Армопояс и мостик холода", desc:"3D-визуализация конструкций поверх съёмки на объекте."}
 ];
-const ORDER = ["ugc","detailing","motion","sport","podcast","stroy","bizpsy","brand"];
+const LEVEL_BASIC = ["ugc-2","ugc-grwm","clinic-endolift","detailing"];
+const LEVEL_CUSTOM = ["anima-vestra","yasmi-teaser"];
+const LEVELS = {
+  PRO:{cls:"pro", label:"PRO", icon:'<svg viewBox="0 0 12 12"><path d="M6 1l1.5 3.2L11 4.6 8.4 7l.7 3.5L6 8.8 2.9 10.5 3.6 7 1 4.6l3.5-.4z" fill="currentColor"/></svg>'},
+  BASIC:{cls:"basic", label:"BASIC", icon:'<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'},
+  CUSTOM:{cls:"custom", label:"Индивидуально", icon:'<svg viewBox="0 0 12 12"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}
+};
+const levelOf = id => LEVEL_CUSTOM.includes(id) ? LEVELS.CUSTOM : LEVEL_BASIC.includes(id) ? LEVELS.BASIC : LEVELS.PRO;
+const ORDER = ["ugc","detailing","motion","show","stroy","bizpsy","brand"];
 
 const grid = document.getElementById("grid");
 const filtersEl = document.getElementById("filters");
@@ -487,7 +504,7 @@ ORDER.forEach(cat=>{
     el.className="card reveal"+(w.wide?" wide":"");
     el.dataset.cat=cat; el.dataset.id=w.id;
     el.innerHTML=`<div class="media"><img src="media/${w.id}.jpg" alt="${w.title}" loading="lazy"><video muted loop playsinline preload="none" data-src="media/${w.id}.mp4"></video></div>
-      <div class="shade"></div><span class="tag">${CATS[cat].name}</span><span class="dur"></span>
+      <div class="shade"></div><span class="lvl lvl-${levelOf(w.id).cls}">${levelOf(w.id).icon}${levelOf(w.id).label}</span><span class="dur"></span>
       <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></div>
       <div class="info"><h3>${w.title}</h3><p>${w.desc}</p></div>`;
     grid.appendChild(el);
