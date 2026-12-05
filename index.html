@@ -149,6 +149,21 @@
   .plan.other .btn{margin-top:auto;align-self:flex-start}
   @media (max-width:1000px){.plans{grid-template-columns:1fr}}
 
+  /* cases */
+  .cases{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .case{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);overflow:hidden}
+  .case-media{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:26px;background:radial-gradient(120% 90% at 50% 0%,rgba(212,255,58,.08),transparent 60%),#101012;border-bottom:1px solid var(--line);min-height:420px}
+  .case-media img{display:block;border-radius:12px;max-width:100%;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .case-media .feedback{width:100%;max-width:520px;height:auto}
+  .case-media .reel{max-height:300px;width:auto}
+  .case-media .chart{max-height:360px;width:auto}
+  .case-body{padding:26px 28px 30px}
+  .case-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .case-stat{font-family:var(--display);font-weight:900;font-size:clamp(40px,5vw,64px);line-height:1;color:var(--accent);margin-top:14px;letter-spacing:-.02em}
+  .case-label{font-family:var(--display);font-size:18px;font-weight:700;margin-top:8px}
+  .case-body p{color:#cfcdc7;font-size:15px;margin-top:14px;max-width:520px}
+  @media (max-width:900px){.cases{grid-template-columns:1fr}.case-media{min-height:0;padding:18px}.case-media .reel{max-height:240px}.case-media .chart{max-height:280px}.case-body{padding:20px}.case-label{font-size:16px}.case-body p{font-size:14px}}
+
   /* contact */
   .contact{text-align:center;padding:140px 0 120px;border-top:1px solid var(--line)}
   .contact h2{font-size:clamp(40px,8vw,120px);line-height:.95}
@@ -252,10 +267,10 @@
 <nav class="nav">
   <a href="#top" class="logo">СКИБА / МОНТАЖ</a>
   <ul>
-    <li><a href="#work">Примеры работ</a></li>
+    <li><a href="#work">Мои работы</a></li>
     <li><a href="#clients">С кем работаю</a></li>
     <li><a href="#prices">Цены</a></li>
-    <li><a href="#services">Что делаю</a></li>
+    <li><a href="#cases">Кейсы</a></li>
     <li><a href="#contact">Контакты</a></li>
     <li><a class="lang" href="en/" hreflang="en">EN</a></li>
   </ul>
@@ -272,7 +287,7 @@
       <p>Монтирую рилсы, подкасты, спорт, брендовые видео, рекламу и UGC. Держу темп, ритм и внимание — от первого кадра до последнего. Индивидуально подхожу к каждому клиенту.</p>
       <div class="hero-btns">
         <button class="btn" data-open="showreel"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>Шоурил со звуком</button>
-        <a class="btn ghost" href="#work">Примеры работ ↓</a>
+        <a class="btn ghost" href="#work">Мои работы ↓</a>
       </div>
     </div>
   </div>
@@ -298,8 +313,8 @@
 <section id="work" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><div class="sec-num">01 — ПРИМЕРЫ РАБОТ</div><h2>Примеры работ</h2></div>
-      <p>Здесь собрана малая часть примеров моих работ.</p>
+      <div><div class="sec-num">01 — МОИ РАБОТЫ</div><h2>Мои работы</h2></div>
+      <p>Здесь собрана малая часть моих работ.</p>
     </div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
@@ -311,24 +326,6 @@
     <div class="sec-head reveal">
       <div><div class="sec-num">02 — С КЕМ РАБОТАЮ</div><h2>С кем работаю</h2></div>
       <p>YouTube-каналы и Instagram-блогеры, с которыми я работал и работаю.</p>
-    </div>
-    <div class="ch-label">YouTube</div>
-    <div class="channels">
-      <a class="ch reveal" href="https://youtube.com/@tsquad_basket" target="_blank" rel="noopener">
-        <span class="arrow">→</span>
-        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@tsquad_basket</div>
-        <div><h3>T-Squad</h3><p>Команда Лиги Ставок Медиабаскет</p></div>
-      </a>
-      <a class="ch reveal" href="https://youtube.com/@basketball_journal" target="_blank" rel="noopener">
-        <span class="arrow">→</span>
-        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@basketball_journal</div>
-        <div><h3>Basketball Journal</h3><p>Баскетбольный медиа-канал</p></div>
-      </a>
-      <a class="ch reveal" href="https://youtube.com/@foot.journal" target="_blank" rel="noopener">
-        <span class="arrow">→</span>
-        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@foot.journal</div>
-        <div><h3>Foot Journal</h3><p>Футбольный медиа-канал</p></div>
-      </a>
     </div>
     <div class="ch-label">Instagram</div>
     <div class="channels">
@@ -356,6 +353,24 @@
         <span class="arrow">→</span>
         <div class="yt"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4fa3" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff4fa3"/></svg>@dunaev.nik</div>
         <div><h3>dunaev.nik</h3><p>Instagram-блог</p></div>
+      </a>
+    </div>
+    <div class="ch-label">YouTube</div>
+    <div class="channels">
+      <a class="ch reveal" href="https://youtube.com/@tsquad_basket" target="_blank" rel="noopener">
+        <span class="arrow">→</span>
+        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@tsquad_basket</div>
+        <div><h3>T-Squad</h3><p>Команда Лиги Ставок Медиабаскет</p></div>
+      </a>
+      <a class="ch reveal" href="https://youtube.com/@basketball_journal" target="_blank" rel="noopener">
+        <span class="arrow">→</span>
+        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@basketball_journal</div>
+        <div><h3>Basketball Journal</h3><p>Баскетбольный медиа-канал</p></div>
+      </a>
+      <a class="ch reveal" href="https://youtube.com/@foot.journal" target="_blank" rel="noopener">
+        <span class="arrow">→</span>
+        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@foot.journal</div>
+        <div><h3>Foot Journal</h3><p>Футбольный медиа-канал</p></div>
       </a>
     </div>
   </div>
@@ -390,18 +405,36 @@
   </div>
 </section>
 
-<section id="services">
+<section id="cases">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><div class="sec-num">04 — ЧТО ДЕЛАЮ</div><h2>Форматы</h2></div>
+      <div><div class="sec-num">04 — ИНТЕРЕСНЫЕ КЕЙСЫ</div><h2>Интересные кейсы</h2></div>
+      <p>Это не все мои кейсы — здесь те, которые я считаю интересными и в какой-то мере показательными.</p>
     </div>
-    <div class="services">
-      <div class="svc reveal"><b>01</b><h3>Нарезки подкастов</h3><p>Нахожу сильные моменты, собираю динамичные рилсы с анимированными субтитрами и вставками.</p></div>
-      <div class="svc reveal"><b>02</b><h3>Спорт и медиабаскет</h3><p>Хайлайты, интервью и закулисье команды в одном ритме — для YouTube Shorts и Reels.</p></div>
-      <div class="svc reveal"><b>03</b><h3>Сложный моушен</h3><p>Кинетическая типографика, интерфейсы, 3D-графика и анимированные объяснения поверх говорящей головы.</p></div>
-      <div class="svc reveal"><b>04</b><h3>UGC для западных блогеров</h3><p>Нативный англоязычный UGC под TikTok и Reels: субтитры по словам, плашки продуктов, коллажи, стоп-кадры.</p><div class="chips"><span>GRWM</span><span>Распаковка</span><span>Бьюти-обзор</span><span>Lifestyle</span><span>Editorial-коллажи</span><span>Мудборд</span><span>Talking head</span></div></div>
-      <div class="svc reveal"><b>05</b><h3>Бренды и музыка</h3><p>Fashion-ролики и тизеры к трекам: работа со светом, цветом и ритмом под бит.</p></div>
-      <div class="svc reveal"><b>06</b><h3>Экспертный контент</h3><p>Ролики для экспертов и бизнеса: стройка, ремонт, детейлинг — понятно, с графикой и субтитрами.</p></div>
+    <div class="cases">
+      <article class="case reveal">
+        <div class="case-media">
+          <img class="feedback" src="media/cases/case1-feedback.jpg" alt="Отзыв заказчика: ролик залетел, закрепляем стиль" loading="lazy">
+          <img class="reel" src="media/cases/case1-reel.jpg" alt="Первый ролик: 41,2 тыс. просмотров" loading="lazy">
+        </div>
+        <div class="case-body">
+          <div class="case-tag">Кейс 01 · Instagram Reels</div>
+          <div class="case-stat">40 000+</div>
+          <div class="case-label">просмотров за первые 24 часа</div>
+          <p>Только начали работать с заказчиком — и самое первое видео сразу залетело: 40+ тысяч просмотров за первые сутки. Заказчик попросил закрепить этот стиль: монтаж, цвета, субтитры и звуки.</p>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="case-media">
+          <img class="chart" src="media/cases/case2-chart.jpg" alt="Просмотры канала: 19 421 634 за май" loading="lazy">
+        </div>
+        <div class="case-body">
+          <div class="case-tag">Кейс 02 · YouTube</div>
+          <div class="case-stat">19,5 млн</div>
+          <div class="case-label">просмотров за 1 месяц</div>
+          <p>На одном YouTube-канале, публикуя по одному видео в день. В среднем каждое видео набирало около 650 тысяч просмотров.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -520,7 +553,7 @@ ORDER.forEach(cat=>{
 // фильтры
 const counts = {}; WORKS.forEach(w=>{ if(w.cat) counts[w.cat]=(counts[w.cat]||0)+1 });
 const total = WORKS.filter(w=>w.cat).length;
-[["all","Все примеры",total],...ORDER.map(c=>[c,CATS[c].name,counts[c]])].forEach(([k,label,n],i)=>{
+[["all","Все работы",total],...ORDER.map(c=>[c,CATS[c].name,counts[c]])].forEach(([k,label,n],i)=>{
   const b=document.createElement("button"); b.innerHTML=`${label}<sup>${n}</sup>`; if(i===0) b.className="on";
   b.onclick=()=>{
     filtersEl.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on");

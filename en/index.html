@@ -149,6 +149,21 @@
   .plan.other .btn{margin-top:auto;align-self:flex-start}
   @media (max-width:1000px){.plans{grid-template-columns:1fr}}
 
+  /* cases */
+  .cases{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .case{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);overflow:hidden}
+  .case-media{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:26px;background:radial-gradient(120% 90% at 50% 0%,rgba(212,255,58,.08),transparent 60%),#101012;border-bottom:1px solid var(--line);min-height:420px}
+  .case-media img{display:block;border-radius:12px;max-width:100%;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .case-media .feedback{width:100%;max-width:520px;height:auto}
+  .case-media .reel{max-height:300px;width:auto}
+  .case-media .chart{max-height:360px;width:auto}
+  .case-body{padding:26px 28px 30px}
+  .case-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .case-stat{font-family:var(--display);font-weight:900;font-size:clamp(40px,5vw,64px);line-height:1;color:var(--accent);margin-top:14px;letter-spacing:-.02em}
+  .case-label{font-family:var(--display);font-size:18px;font-weight:700;margin-top:8px}
+  .case-body p{color:#cfcdc7;font-size:15px;margin-top:14px;max-width:520px}
+  @media (max-width:900px){.cases{grid-template-columns:1fr}.case-media{min-height:0;padding:18px}.case-media .reel{max-height:240px}.case-media .chart{max-height:280px}.case-body{padding:20px}.case-label{font-size:16px}.case-body p{font-size:14px}}
+
   /* contact */
   .contact{text-align:center;padding:140px 0 120px;border-top:1px solid var(--line)}
   .contact h2{font-size:clamp(40px,8vw,120px);line-height:.95}
@@ -252,10 +267,10 @@
 <nav class="nav">
   <a href="#top" class="logo">SKIBA / EDITING</a>
   <ul>
-    <li><a href="#work">Work</a></li>
+    <li><a href="#work">My work</a></li>
     <li><a href="#clients">Clients</a></li>
     <li><a href="#prices">Pricing</a></li>
-    <li><a href="#services">Services</a></li>
+    <li><a href="#cases">Cases</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a class="lang" href="../" hreflang="ru">RU</a></li>
   </ul>
@@ -298,7 +313,7 @@
 <section id="work" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><div class="sec-num">01 — WORK</div><h2>Selected work</h2></div>
+      <div><div class="sec-num">01 — MY WORK</div><h2>My work</h2></div>
       <p>This is just a small selection of my work.</p>
     </div>
     <div class="filters" id="filters"></div>
@@ -311,24 +326,6 @@
     <div class="sec-head reveal">
       <div><div class="sec-num">02 — CLIENTS</div><h2>Who I work with</h2></div>
       <p>YouTube channels and Instagram creators I have worked and keep working with.</p>
-    </div>
-    <div class="ch-label">YouTube</div>
-    <div class="channels">
-      <a class="ch reveal" href="https://youtube.com/@tsquad_basket" target="_blank" rel="noopener">
-        <span class="arrow">→</span>
-        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@tsquad_basket</div>
-        <div><h3>T-Squad</h3><p>Team of the Liga Stavok Media Basket league</p></div>
-      </a>
-      <a class="ch reveal" href="https://youtube.com/@basketball_journal" target="_blank" rel="noopener">
-        <span class="arrow">→</span>
-        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@basketball_journal</div>
-        <div><h3>Basketball Journal</h3><p>Basketball media channel</p></div>
-      </a>
-      <a class="ch reveal" href="https://youtube.com/@foot.journal" target="_blank" rel="noopener">
-        <span class="arrow">→</span>
-        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@foot.journal</div>
-        <div><h3>Foot Journal</h3><p>Football media channel</p></div>
-      </a>
     </div>
     <div class="ch-label">Instagram</div>
     <div class="channels">
@@ -356,6 +353,24 @@
         <span class="arrow">→</span>
         <div class="yt"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4fa3" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff4fa3"/></svg>@dunaev.nik</div>
         <div><h3>dunaev.nik</h3><p>Instagram creator</p></div>
+      </a>
+    </div>
+    <div class="ch-label">YouTube</div>
+    <div class="channels">
+      <a class="ch reveal" href="https://youtube.com/@tsquad_basket" target="_blank" rel="noopener">
+        <span class="arrow">→</span>
+        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@tsquad_basket</div>
+        <div><h3>T-Squad</h3><p>Team of the Liga Stavok Media Basket league</p></div>
+      </a>
+      <a class="ch reveal" href="https://youtube.com/@basketball_journal" target="_blank" rel="noopener">
+        <span class="arrow">→</span>
+        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@basketball_journal</div>
+        <div><h3>Basketball Journal</h3><p>Basketball media channel</p></div>
+      </a>
+      <a class="ch reveal" href="https://youtube.com/@foot.journal" target="_blank" rel="noopener">
+        <span class="arrow">→</span>
+        <div class="yt"><svg viewBox="0 0 24 24" fill="#ff3d3d"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>@foot.journal</div>
+        <div><h3>Foot Journal</h3><p>Football media channel</p></div>
       </a>
     </div>
   </div>
@@ -390,18 +405,36 @@
   </div>
 </section>
 
-<section id="services">
+<section id="cases">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><div class="sec-num">04 — SERVICES</div><h2>What I do</h2></div>
+      <div><div class="sec-num">04 — CASE STUDIES</div><h2>Interesting cases</h2></div>
+      <p>These aren’t all of my cases — just the ones I find interesting and, to some extent, representative.</p>
     </div>
-    <div class="services">
-      <div class="svc reveal"><b>01</b><h3>Podcast clips</h3><p>I find the strongest moments and turn them into dynamic Reels with animated subtitles and cutaways.</p></div>
-      <div class="svc reveal"><b>02</b><h3>Sports &amp; media basketball</h3><p>Highlights, interviews and behind-the-scenes in one rhythm — for YouTube Shorts and Reels.</p></div>
-      <div class="svc reveal"><b>03</b><h3>Advanced motion</h3><p>Kinetic typography, UI animation, 3D graphics and animated explainers on top of talking-head footage.</p></div>
-      <div class="svc reveal"><b>04</b><h3>UGC for creators &amp; brands</h3><p>Native English-language UGC for TikTok and Reels: word-by-word subtitles, product callouts, collages, freeze frames.</p><div class="chips"><span>GRWM</span><span>Unboxing</span><span>Beauty review</span><span>Lifestyle</span><span>Editorial collages</span><span>Moodboard</span><span>Talking head</span></div></div>
-      <div class="svc reveal"><b>05</b><h3>Brands &amp; music</h3><p>Fashion videos and music teasers: working with light, color and rhythm on the beat.</p></div>
-      <div class="svc reveal"><b>06</b><h3>Expert content</h3><p>Videos for experts and businesses: construction, renovation, detailing — clear, with graphics and subtitles.</p></div>
+    <div class="cases">
+      <article class="case reveal">
+        <div class="case-media">
+          <img class="feedback" src="../media/cases/case1-feedback.jpg" alt="Client feedback: the video took off, let’s keep this style" loading="lazy">
+          <img class="reel" src="../media/cases/case1-reel.jpg" alt="First video: 41.2K views" loading="lazy">
+        </div>
+        <div class="case-body">
+          <div class="case-tag">Case 01 · Instagram Reels</div>
+          <div class="case-stat">40,000+</div>
+          <div class="case-label">views in the first 24 hours</div>
+          <p>We had just started working with the client — and the very first video took off right away: 40K+ views in the first day. The client asked to lock in this style: editing, colors, subtitles and sound.</p>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="case-media">
+          <img class="chart" src="../media/cases/case2-chart.jpg" alt="Channel views: 19,421,634 in May" loading="lazy">
+        </div>
+        <div class="case-body">
+          <div class="case-tag">Case 02 · YouTube</div>
+          <div class="case-stat">19.5M</div>
+          <div class="case-label">views in 1 month</div>
+          <p>On a single YouTube channel, posting one video a day. On average, each video got around 650K views.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
