@@ -526,6 +526,8 @@ const WORKS = [
   {id:"stroy-fundament", cat:"stroy", title:"Какой фундамент выбрать", desc:"Интервью директора + 3D-разрез грунта и дома."},
   {id:"stroy-poyas", cat:"stroy", title:"Армопояс и мостик холода", desc:"3D-визуализация конструкций поверх съёмки на объекте."}
 ];
+// длительность роликов в секундах, прописана заранее, чтобы страница не запрашивала все видео при открытии
+const DUR = {"uba-reel":49, "divan-reel":17, "tsquad-1":23, "tsquad-2":36, "tsquad-3":28, "podcast-1":12, "podcast-2":62, "anima-vestra":17, "yasmi-teaser":13, "vaysman":13, "motion-oqla":64, "motion-paper":36, "motion-gpt":34, "ugc-ton":38, "ugc-testo":49, "ugc-fragrance":49, "ugc-haircare":49, "ugc-1":48, "ugc-top20":68, "ugc-2":34, "ugc-grwm":33, "ugc-moodboard":48, "fashion-hadid":76, "fashion-beckham":78, "fashion-birkin":81, "jewelry-zip":81, "jewelry-crown":83, "jewelry-winter-egg":79, "jewelry-lalique":73, "jewelry-serpenti":80, "jewelry-chaumet":80, "jewelry-bird":81, "jewelry-cartier":73, "expert-1":61, "expert-2":47, "korea-flights":34, "robots":78, "shrek-psy":26, "postquant":69, "stroyka-derbent":34, "clinic-endolift":122, "detailing":23, "stroy-predoplata":75, "stroy-fundament":50, "stroy-poyas":32};
 const LEVEL_BASIC = ["ugc-2","ugc-grwm","clinic-endolift","detailing"];
 const LEVEL_CUSTOM = ["anima-vestra","yasmi-teaser","vaysman"];
 const LEVELS = {
@@ -538,7 +540,7 @@ const ORDER = ["ugc","fashion","jewelry","detailing","motion","show","stroy","bi
 
 const grid = document.getElementById("grid");
 const filtersEl = document.getElementById("filters");
-const fmtDur = s => isFinite(s) ? Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0") : "";
+const fmtDur = s => { if(!isFinite(s)) return ""; s=Math.round(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
 
 // превью: ролики сами играют без звука, пока карточка на экране
 const previewIO = new IntersectionObserver(entries=>entries.forEach(e=>{
@@ -564,9 +566,10 @@ ORDER.forEach(cat=>{
       <div class="info"><h3>${w.title}</h3><p>${w.desc}</p></div>`;
     grid.appendChild(el);
     const v=el.querySelector("video");
-    // длительность из метаданных
-    const probe=document.createElement("video"); probe.preload="metadata"; probe.src=`media/${w.id}.mp4`;
-    probe.onloadedmetadata=()=>{el.querySelector(".dur").textContent=fmtDur(probe.duration); probe.removeAttribute("src"); probe.load();};
+    // длительность: из DUR, а если ролика там нет — из самого видео, когда оно загрузится
+    const durEl=el.querySelector(".dur");
+    if(DUR[w.id]) durEl.textContent=fmtDur(DUR[w.id]);
+    else v.addEventListener("loadedmetadata",()=>{durEl.textContent=fmtDur(v.duration)},{once:true});
     previewIO.observe(el);
     el.addEventListener("click",()=>openLB(w.id));
   });
