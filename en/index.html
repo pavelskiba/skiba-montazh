@@ -475,6 +475,7 @@ const CATS = {
   motion:{name:"Advanced motion", note:"Reels with motion design"},
   ugc:{name:"UGC", note:"For creators and brands: GRWM, unboxing, lifestyle"},
   fashion:{name:"Fashion Reels", note:"For an American creator"},
+  jewelry:{name:"Reels for a jeweler", note:"Stories of jewelry and jewelry houses"},
   bizpsy:{name:"Business & psychology", note:"Reels for experts"},
   detailing:{name:"Experts, business & services", note:"Reels for experts, companies and service providers"},
   stroy:{name:"Construction", note:"Reels for construction companies: 3D graphics and explainers"}
@@ -505,9 +506,16 @@ const WORKS = [
   {id:"fashion-hadid", cat:"fashion", title:"Bella Hadid · a supermodel’s story", desc:"Split screen with the host and archive footage, staggered subtitles with script accents, light flashes."},
   {id:"fashion-beckham", cat:"fashion", title:"The Beckhams · a wedding and a family feud", desc:"Portraits above the host, fast archive inserts, color light leaks, word-by-word subtitles."},
   {id:"fashion-birkin", cat:"fashion", title:"Birkin · the $10.1M handbag", desc:"The story of Jane Birkin’s bag: archival photos with live camera moves, product shots, the Sotheby’s auction."},
+  {id:"jewelry-zip", cat:"jewelry", title:"Van Cleef & Arpels · the Zip necklace", desc:"How a zipper became jewelry: expert in the studio, archives, patent drawings, product shots."},
+  {id:"jewelry-crown", cat:"jewelry", title:"The Great Imperial Crown", desc:"Nearly 5,000 diamonds: the crown comes together on screen from pearls and stones. In English."},
+  {id:"jewelry-winter-egg", cat:"jewelry", title:"Fabergé · the Winter Egg", desc:"The story of Alma Pihl’s masterpiece: frost patterns, archival photos, close-ups. In English."},
+  {id:"jewelry-lalique", cat:"jewelry", title:"René Lalique · jeweler to aristocrats", desc:"Period portraits, jewelry with live camera moves, light transitions. In English."},
+  {id:"jewelry-serpenti", cat:"jewelry", title:"Bulgari · the Serpenti snake", desc:"The jewel emerges from behind the expert, product shots, subtitles with an accent font."},
+  {id:"jewelry-chaumet", cat:"jewelry", title:"Chaumet · Napoleon’s jeweler", desc:"The story of the house of Chaumet: animated paintings and engravings, tiaras in close-up."},
+  {id:"jewelry-bird", cat:"jewelry", title:"Tiffany · Bird on a Rock", desc:"A bird on a yellow diamond: cut-out jewelry on screen, archives, colored backdrops."},
+  {id:"jewelry-cartier", cat:"jewelry", title:"The $1,000,000 Cartier bracelet", desc:"Expert in the studio, archival photos with live camera moves, the Sotheby’s auction."},
   {id:"expert-1", cat:"bizpsy", title:"Expert Reel", desc:"Word-by-word subtitles, meme inserts, emphasis."},
   {id:"expert-2", cat:"bizpsy", title:"Expert Reel #2", desc:"Talking head with cutaways and animated captions."},
-  {id:"jewelry-cartier", cat:"detailing", title:"Jewelry · the $1,000,000 Cartier bracelet", desc:"The story of a piece for a jewelry brand: expert in the studio, archival photos with live camera moves, the Sotheby’s auction."},
   {id:"korea-flights", cat:"detailing", title:"Flights to Korea", desc:"Reel for a travel service: prices by city, bold titles, flags, word-by-word subtitles."},
   {id:"robots", cat:"detailing", title:"Robots and the future of work", desc:"Expert Reel: B-roll, animated icons, split screen, word-by-word subtitles."},
   {id:"shrek-psy", cat:"detailing", title:"The psychology of “Shrek”", desc:"A psychologist breaks down the cartoon: editorial collages, frame cutouts, kinetic typography."},
@@ -527,7 +535,7 @@ const LEVELS = {
   CUSTOM:{cls:"custom", label:"Custom", icon:'<svg viewBox="0 0 12 12"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}
 };
 const levelOf = id => LEVEL_CUSTOM.includes(id) ? LEVELS.CUSTOM : LEVEL_BASIC.includes(id) ? LEVELS.BASIC : LEVELS.PRO;
-const ORDER = ["ugc","fashion","detailing","motion","show","stroy","bizpsy","brand"];
+const ORDER = ["ugc","fashion","jewelry","detailing","motion","show","stroy","bizpsy","brand"];
 
 const grid = document.getElementById("grid");
 const filtersEl = document.getElementById("filters");
