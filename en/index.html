@@ -474,6 +474,7 @@ const CATS = {
   brand:{name:"Brands & music", note:"Fashion and music teasers"},
   motion:{name:"Advanced motion", note:"Reels with motion design"},
   ugc:{name:"UGC", note:"For creators and brands: GRWM, unboxing, lifestyle"},
+  fashion:{name:"Fashion Reels", note:"For an American creator"},
   bizpsy:{name:"Business & psychology", note:"Reels for experts"},
   detailing:{name:"Experts, business & services", note:"Reels for experts, companies and service providers"},
   stroy:{name:"Construction", note:"Reels for construction companies: 3D graphics and explainers"}
@@ -501,6 +502,9 @@ const WORKS = [
   {id:"ugc-2", cat:"ugc", title:"UGC · Beauty unboxing", desc:"Beauty product unboxing: product inserts, fast pace."},
   {id:"ugc-grwm", cat:"ugc", title:"UGC · GRWM makeup", desc:"Get Ready With Me: 10-minute makeup, product callouts, word-by-word subtitles."},
   {id:"ugc-moodboard", cat:"ugc", title:"UGC · Lifestyle, moodboard", desc:"Same footage, different look: moodboard collages and soft typography."},
+  {id:"fashion-hadid", cat:"fashion", title:"Bella Hadid · a supermodel’s story", desc:"Split screen with the host and archive footage, staggered subtitles with script accents, light flashes."},
+  {id:"fashion-beckham", cat:"fashion", title:"The Beckhams · a wedding and a family feud", desc:"Portraits above the host, fast archive inserts, color light leaks, word-by-word subtitles."},
+  {id:"fashion-birkin", cat:"fashion", title:"Birkin · the $10.1M handbag", desc:"The story of Jane Birkin’s bag: archival photos with live camera moves, product shots, the Sotheby’s auction."},
   {id:"expert-1", cat:"bizpsy", title:"Expert Reel", desc:"Word-by-word subtitles, meme inserts, emphasis."},
   {id:"expert-2", cat:"bizpsy", title:"Expert Reel #2", desc:"Talking head with cutaways and animated captions."},
   {id:"jewelry-cartier", cat:"detailing", title:"Jewelry · the $1,000,000 Cartier bracelet", desc:"The story of a piece for a jewelry brand: expert in the studio, archival photos with live camera moves, the Sotheby’s auction."},
@@ -523,7 +527,7 @@ const LEVELS = {
   CUSTOM:{cls:"custom", label:"Custom", icon:'<svg viewBox="0 0 12 12"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}
 };
 const levelOf = id => LEVEL_CUSTOM.includes(id) ? LEVELS.CUSTOM : LEVEL_BASIC.includes(id) ? LEVELS.BASIC : LEVELS.PRO;
-const ORDER = ["ugc","detailing","motion","show","stroy","bizpsy","brand"];
+const ORDER = ["ugc","fashion","detailing","motion","show","stroy","bizpsy","brand"];
 
 const grid = document.getElementById("grid");
 const filtersEl = document.getElementById("filters");

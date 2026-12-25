@@ -472,6 +472,7 @@ const CATS = {
   brand:{name:"Бренды и музыка", note:"Fashion и музыкальные тизеры"},
   motion:{name:"Сложный моушен", note:"Рилсы с моушен-дизайном"},
   ugc:{name:"UGC", note:"Для западных блогеров: GRWM, распаковки, lifestyle"},
+  fashion:{name:"Fashion Reels", note:"Для американского блогера"},
   bizpsy:{name:"Бизнес и психология", note:"Рилсы для экспертов"},
   detailing:{name:"Эксперты, бизнес и услуги", note:"Рилсы для экспертов, компаний и сервисов"},
   stroy:{name:"Стройка", note:"Рилсы для строительных компаний: 3D-графика и объяснения"}
@@ -499,6 +500,9 @@ const WORKS = [
   {id:"ugc-2", cat:"ugc", title:"UGC · beauty-распаковка", desc:"Распаковка бьюти-продуктов: вставки товаров, быстрый темп."},
   {id:"ugc-grwm", cat:"ugc", title:"UGC · GRWM-макияж", desc:"Get Ready With Me: макияж за 10 минут, плашки продуктов, субтитры по словам."},
   {id:"ugc-moodboard", cat:"ugc", title:"UGC · lifestyle, мудборд", desc:"Тот же исходник в другой подаче: мудборд-коллажи и мягкая типографика."},
+  {id:"fashion-hadid", cat:"fashion", title:"Белла Хадид · история супермодели", desc:"Сплит-экран с ведущей и архивом, субтитры-лесенка с рукописным акцентом, световые вспышки."},
+  {id:"fashion-beckham", cat:"fashion", title:"Бекхэмы · свадьба и семейный конфликт", desc:"Фото героев над ведущей, быстрые вставки из хроники, цветные засветки, субтитры по словам."},
+  {id:"fashion-birkin", cat:"fashion", title:"Birkin · сумка за $10,1 млн", desc:"История сумки Джейн Биркин: архивные фото с живой камерой, предметные кадры, аукцион Sotheby’s."},
   {id:"expert-1", cat:"bizpsy", title:"Рилс для эксперта", desc:"Субтитры по словам, мем-вставки, акценты."},
   {id:"expert-2", cat:"bizpsy", title:"Рилс для эксперта #2", desc:"Говорящая голова с вставками и анимированными титрами."},
   {id:"jewelry-cartier", cat:"detailing", title:"Ювелирка · браслет Cartier за $1 000 000", desc:"История украшения для ювелирного бренда: эксперт в студии, архивные фото с живой камерой, аукцион Sotheby’s."},
@@ -521,7 +525,7 @@ const LEVELS = {
   CUSTOM:{cls:"custom", label:"Индивидуально", icon:'<svg viewBox="0 0 12 12"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}
 };
 const levelOf = id => LEVEL_CUSTOM.includes(id) ? LEVELS.CUSTOM : LEVEL_BASIC.includes(id) ? LEVELS.BASIC : LEVELS.PRO;
-const ORDER = ["ugc","detailing","motion","show","stroy","bizpsy","brand"];
+const ORDER = ["ugc","fashion","detailing","motion","show","stroy","bizpsy","brand"];
 
 const grid = document.getElementById("grid");
 const filtersEl = document.getElementById("filters");
