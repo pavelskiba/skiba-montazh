@@ -469,14 +469,13 @@
 <script>
 const CATS = {
   show:{name:"Шоу / подкасты", note:"T-Squad, шоу «Диван» и нарезки подкастов"},
-  brand:{name:"Бренды и музыка", note:"Fashion и музыкальные тизеры"},
   motion:{name:"Сложный моушен", note:"Рилсы с моушен-дизайном"},
   ugc:{name:"UGC", note:"Для западных блогеров: GRWM, распаковки, lifestyle"},
   fashion:{name:"Fashion Reels", note:"Для американского блогера"},
   jewelry:{name:"Reels для ювелира", note:"Истории украшений и ювелирных домов"},
   bizpsy:{name:"Бизнес и психология", note:"Рилсы для экспертов"},
   detailing:{name:"Видео для бизнесов и компаний", note:"Застройщики, клиники, кофейни, бренды и сервисы"},
-  creative:{name:"Творческие видео", note:"Сериал, путешествия и атмосфера"},
+  creative:{name:"Творческие видео", note:"Бренды, музыка, сериал и путешествия"},
   science:{name:"Наука и технологии", note:"Контент для блогера-эксперта: роботы, чипы, космос"},
   stroy:{name:"Стройка", note:"Рилсы для строительных компаний: 3D-графика и объяснения"}
 };
@@ -489,9 +488,11 @@ const WORKS = [
   {id:"tsquad-3", cat:"show", title:"T-Squad · закулисье", desc:"Медиабаскет изнутри: команда, эмоции, стиль канала."},
   {id:"podcast-1", cat:"show", title:"Рилс из подкаста", desc:"Нарезка с кинетическими субтитрами и киновставками."},
   {id:"podcast-2", cat:"show", title:"Рилс из подкаста #2", desc:"Длинная нарезка: диалог гостей, вставки, акценты в титрах."},
-  {id:"anima-vestra", cat:"brand", wide:true, title:"Animavestra", desc:"Fashion-ролик для бренда: пластика, свет и ритм под музыку."},
-  {id:"yasmi-teaser", cat:"brand", title:"YASMI — «Давай заново 2»", desc:"Тизер к треку: монтаж под бит, эффекты, коллаж кадров."},
-  {id:"vaysman", cat:"brand", wide:true, title:"VAYSMAN", desc:"Промо тату-мастера: силуэт за работой, вспышки готовых тату, имя, собранное из кадров."},
+  {id:"anima-vestra", cat:"creative", wide:true, title:"Animavestra", desc:"Fashion-ролик для бренда: пластика, свет и ритм под музыку."},
+  {id:"yasmi-teaser", cat:"creative", title:"YASMI — «Давай заново 2»", desc:"Тизер к треку: монтаж под бит, эффекты, коллаж кадров."},
+  {id:"creative-malaysia", cat:"creative", title:"Малайзия", desc:"Тревел-ролик: города, храмы, острова, природа и ночная жизнь в динамичной нарезке."},
+  {id:"vaysman", cat:"creative", wide:true, title:"VAYSMAN", desc:"Промо тату-мастера: силуэт за работой, вспышки готовых тату, имя, собранное из кадров."},
+  {id:"creative-treugolnik", cat:"creative", title:"Треугольник · вертикальный сериал", desc:"Игровые сцены с актёрами: монтаж диалогов, киношная цветокоррекция, музыка и работа со звуком."},
   {id:"motion-oqla", cat:"motion", title:"Oqla · оплата ИИ-сервисов", desc:"Говорящая голова + анимированные карточки, маскот, UI."},
   {id:"motion-paper", cat:"motion", title:"Paper-стиль: Agent Reach", desc:"Бумажная диорама, анимированный терминал, сцены-переходы."},
   {id:"motion-gpt", cat:"motion", title:"Гайд: ChatGPT-коннектор", desc:"Пошаговый моушен: интерфейсы, иконки, анимированные шаги."},
@@ -534,8 +535,6 @@ const WORKS = [
   {id:"sci-ajinomoto", cat:"science", title:"Что общего у «Доширака» и NVIDIA", desc:"Рилс о материале для чипов: видеоряд с производства, логотипы, сплит-экран, субтитры по словам."},
   {id:"sci-hybrid-bonding", cat:"science", title:"Hybrid Bonding · чипы без пайки", desc:"Сложная технология простым языком: 3D-видеоряд, сплит-экран, субтитры по словам."},
   {id:"postquant", cat:"science", title:"Постквантовая криптография", desc:"Экспертный рилс: B-roll, анимированная инфографика, сплит-экран, субтитры по словам."},
-  {id:"creative-malaysia", cat:"creative", title:"Малайзия", desc:"Тревел-ролик: города, храмы, острова, природа и ночная жизнь в динамичной нарезке."},
-  {id:"creative-treugolnik", cat:"creative", title:"Треугольник · вертикальный сериал", desc:"Игровые сцены с актёрами: монтаж диалогов, киношная цветокоррекция, музыка и работа со звуком."},
   {id:"stroy-predoplata", cat:"stroy", title:"Ремонт и предоплата", desc:"История с 3D-сценами: смета, план квартиры, переговоры."},
   {id:"stroy-fundament", cat:"stroy", title:"Какой фундамент выбрать", desc:"Интервью директора + 3D-разрез грунта и дома."},
   {id:"stroy-poyas", cat:"stroy", title:"Армопояс и мостик холода", desc:"3D-визуализация конструкций поверх съёмки на объекте."}
@@ -550,7 +549,7 @@ const LEVELS = {
   CUSTOM:{cls:"custom", label:"Индивидуально", icon:'<svg viewBox="0 0 12 12"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}
 };
 const levelOf = id => LEVEL_CUSTOM.includes(id) ? LEVELS.CUSTOM : LEVEL_BASIC.includes(id) ? LEVELS.BASIC : LEVELS.PRO;
-const ORDER = ["ugc","jewelry","fashion","detailing","science","motion","creative","show","stroy","bizpsy","brand"];
+const ORDER = ["ugc","jewelry","fashion","detailing","science","motion","creative","show","stroy","bizpsy"];
 
 const grid = document.getElementById("grid");
 const filtersEl = document.getElementById("filters");

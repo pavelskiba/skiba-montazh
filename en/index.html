@@ -471,14 +471,13 @@
 <script>
 const CATS = {
   show:{name:"Shows / podcasts", note:"T-Squad, the “Divan” show and podcast clips"},
-  brand:{name:"Brands & music", note:"Fashion and music teasers"},
   motion:{name:"Advanced motion", note:"Reels with motion design"},
   ugc:{name:"UGC", note:"For creators and brands: GRWM, unboxing, lifestyle"},
   fashion:{name:"Fashion Reels", note:"For an American creator"},
   jewelry:{name:"Reels for a jeweler", note:"Stories of jewelry and jewelry houses"},
   bizpsy:{name:"Business & psychology", note:"Reels for experts"},
   detailing:{name:"Videos for businesses & companies", note:"Developers, clinics, coffee shops, brands and services"},
-  creative:{name:"Creative videos", note:"Series, travel and atmosphere"},
+  creative:{name:"Creative videos", note:"Brands, music, series and travel"},
   science:{name:"Science & technology", note:"Content for an expert creator: robots, chips, space"},
   stroy:{name:"Construction", note:"Reels for construction companies: 3D graphics and explainers"}
 };
@@ -491,9 +490,11 @@ const WORKS = [
   {id:"tsquad-3", cat:"show", title:"T-Squad · Behind the scenes", desc:"Media basketball from the inside: team, emotions, channel style."},
   {id:"podcast-1", cat:"show", title:"Podcast Reel", desc:"Clip with kinetic subtitles and cinematic cutaways."},
   {id:"podcast-2", cat:"show", title:"Podcast Reel #2", desc:"Longer clip: guest dialogue, cutaways, emphasis in captions."},
-  {id:"anima-vestra", cat:"brand", wide:true, title:"Animavestra", desc:"Fashion video for a brand: movement, light and rhythm to the music."},
-  {id:"yasmi-teaser", cat:"brand", title:"YASMI — “Davai Zanovo 2”", desc:"Music teaser: cut to the beat, effects, frame collage."},
-  {id:"vaysman", cat:"brand", wide:true, title:"VAYSMAN", desc:"Promo for a tattoo artist: a silhouette at work, flashes of finished tattoos, a name built from footage."},
+  {id:"anima-vestra", cat:"creative", wide:true, title:"Animavestra", desc:"Fashion video for a brand: movement, light and rhythm to the music."},
+  {id:"yasmi-teaser", cat:"creative", title:"YASMI — “Davai Zanovo 2”", desc:"Music teaser: cut to the beat, effects, frame collage."},
+  {id:"creative-malaysia", cat:"creative", title:"Malaysia", desc:"Travel video: cities, temples, islands, nature and nightlife in a dynamic cut."},
+  {id:"vaysman", cat:"creative", wide:true, title:"VAYSMAN", desc:"Promo for a tattoo artist: a silhouette at work, flashes of finished tattoos, a name built from footage."},
+  {id:"creative-treugolnik", cat:"creative", title:"Triangle · a vertical series", desc:"Scripted scenes with actors: dialogue editing, cinematic color grading, music and sound work. In Russian."},
   {id:"motion-oqla", cat:"motion", title:"Oqla · Paying for AI services", desc:"Talking head + animated cards, mascot, UI."},
   {id:"motion-paper", cat:"motion", title:"Paper style: Agent Reach", desc:"Paper diorama, animated terminal, scene transitions."},
   {id:"motion-gpt", cat:"motion", title:"Guide: ChatGPT connector", desc:"Step-by-step motion: interfaces, icons, animated steps."},
@@ -536,8 +537,6 @@ const WORKS = [
   {id:"sci-ajinomoto", cat:"science", title:"What instant noodles and NVIDIA have in common", desc:"Reel about a material used in chips: factory footage, logos, split screen, word-by-word subtitles."},
   {id:"sci-hybrid-bonding", cat:"science", title:"Hybrid bonding · chips without solder", desc:"Complex technology in plain language: 3D footage, split screen, word-by-word subtitles."},
   {id:"postquant", cat:"science", title:"Post-quantum cryptography", desc:"Expert Reel: B-roll, animated infographics, split screen, word-by-word subtitles."},
-  {id:"creative-malaysia", cat:"creative", title:"Malaysia", desc:"Travel video: cities, temples, islands, nature and nightlife in a dynamic cut."},
-  {id:"creative-treugolnik", cat:"creative", title:"Triangle · a vertical series", desc:"Scripted scenes with actors: dialogue editing, cinematic color grading, music and sound work. In Russian."},
   {id:"stroy-predoplata", cat:"stroy", title:"Renovation & prepayment", desc:"Story with 3D scenes: estimate, apartment plan, negotiations."},
   {id:"stroy-fundament", cat:"stroy", title:"Choosing a foundation", desc:"Director interview + 3D cross-section of soil and house."},
   {id:"stroy-poyas", cat:"stroy", title:"Bond beam & thermal bridges", desc:"3D visualization of structures over on-site footage."}
@@ -552,7 +551,7 @@ const LEVELS = {
   CUSTOM:{cls:"custom", label:"Custom", icon:'<svg viewBox="0 0 12 12"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}
 };
 const levelOf = id => LEVEL_CUSTOM.includes(id) ? LEVELS.CUSTOM : LEVEL_BASIC.includes(id) ? LEVELS.BASIC : LEVELS.PRO;
-const ORDER = ["ugc","jewelry","fashion","detailing","science","motion","creative","show","stroy","bizpsy","brand"];
+const ORDER = ["ugc","jewelry","fashion","detailing","science","motion","creative","show","stroy","bizpsy"];
 
 const grid = document.getElementById("grid");
 const filtersEl = document.getElementById("filters");
