@@ -477,7 +477,8 @@ const CATS = {
   fashion:{name:"Fashion Reels", note:"For an American creator"},
   jewelry:{name:"Reels for a jeweler", note:"Stories of jewelry and jewelry houses"},
   bizpsy:{name:"Business & psychology", note:"Reels for experts"},
-  detailing:{name:"Business & services", note:"Reels for companies, clinics, coffee shops and services"},
+  detailing:{name:"Videos for businesses & companies", note:"Developers, clinics, coffee shops, brands and services"},
+  creative:{name:"Creative videos", note:"Travel and atmosphere"},
   science:{name:"Science & technology", note:"Content for an expert creator: robots, chips, space"},
   stroy:{name:"Construction", note:"Reels for construction companies: 3D graphics and explainers"}
 };
@@ -508,6 +509,9 @@ const WORKS = [
   {id:"fashion-hadid", cat:"fashion", title:"Bella Hadid · a supermodel’s story", desc:"Split screen with the host and archive footage, staggered subtitles with script accents, light flashes."},
   {id:"fashion-beckham", cat:"fashion", title:"The Beckhams · a wedding and a family feud", desc:"Portraits above the host, fast archive inserts, color light leaks, word-by-word subtitles."},
   {id:"fashion-birkin", cat:"fashion", title:"Birkin · the $10.1M handbag", desc:"The story of Jane Birkin’s bag: archival photos with live camera moves, product shots, the Sotheby’s auction."},
+  {id:"fashion-diana", cat:"fashion", title:"Charles, Diana and the revenge dress", desc:"Characters appear from behind the host, archive footage, staggered subtitles, film transitions."},
+  {id:"fashion-bieber", cat:"fashion", title:"Selena, Hailey and Justin", desc:"Framed videos above the host, inserts matched to every phrase, color light leaks, whip transitions."},
+  {id:"fashion-gentle", cat:"fashion", title:"Gentle Monster · the eyewear brand", desc:"A brand story: sunglasses flying in, footage of art-installation stores, staggered subtitles, flashes."},
   {id:"jewelry-zip", cat:"jewelry", title:"Van Cleef & Arpels · the Zip necklace", desc:"How a zipper became jewelry: expert in the studio, archives, patent drawings, product shots."},
   {id:"jewelry-crown", cat:"jewelry", title:"The Great Imperial Crown", desc:"Nearly 5,000 diamonds: the crown comes together on screen from pearls and stones. In English."},
   {id:"jewelry-winter-egg", cat:"jewelry", title:"Fabergé · the Winter Egg", desc:"The story of Alma Pihl’s masterpiece: frost patterns, archival photos, close-ups. In English."},
@@ -524,18 +528,21 @@ const WORKS = [
   {id:"detailing", cat:"detailing", title:"Car detailing studio", desc:"Business video: numbers, 3D titles, dynamic cuts."},
   {id:"korea-flights", cat:"detailing", title:"Flights to Korea", desc:"Reel for a travel service: prices by city, bold titles, flags, word-by-word subtitles."},
   {id:"varka-coffee", cat:"detailing", title:"Varka coffee shop · giveaway", desc:"Reel for a coffee shop in Minsk: color grading, bold titles, animated subtitles, coffee cups and a profile card."},
+  {id:"vybor-dynasty", cat:"detailing", title:"What will the team choose? · music edition", desc:"Poll Reel for Monic Beauty: “left or right” cards, vote count, lines above the speakers. In Russian."},
+  {id:"vybor-3", cat:"detailing", title:"What will the team choose? · bonus or vacation", desc:"Poll Reel for Monic Beauty: animated cards, stars for votes, zooms on reactions. In Russian."},
   {id:"sci-allonic", cat:"science", title:"Robots that are woven", desc:"Reel about the startup Allonic: split screen, curated B-roll, word-by-word subtitles, sound design."},
   {id:"robots", cat:"science", title:"Robots and the future of work", desc:"Expert Reel: B-roll, animated icons, split screen, word-by-word subtitles."},
   {id:"sci-cosmos", cat:"science", title:"Data centers in space", desc:"Reel about an idea from NVIDIA and SpaceX: space footage, logos, split screen, word-by-word subtitles."},
   {id:"sci-ajinomoto", cat:"science", title:"What instant noodles and NVIDIA have in common", desc:"Reel about a material used in chips: factory footage, logos, split screen, word-by-word subtitles."},
   {id:"sci-hybrid-bonding", cat:"science", title:"Hybrid bonding · chips without solder", desc:"Complex technology in plain language: 3D footage, split screen, word-by-word subtitles."},
   {id:"postquant", cat:"science", title:"Post-quantum cryptography", desc:"Expert Reel: B-roll, animated infographics, split screen, word-by-word subtitles."},
+  {id:"creative-malaysia", cat:"creative", title:"Malaysia", desc:"Travel video: cities, temples, islands, nature and nightlife in a dynamic cut."},
   {id:"stroy-predoplata", cat:"stroy", title:"Renovation & prepayment", desc:"Story with 3D scenes: estimate, apartment plan, negotiations."},
   {id:"stroy-fundament", cat:"stroy", title:"Choosing a foundation", desc:"Director interview + 3D cross-section of soil and house."},
   {id:"stroy-poyas", cat:"stroy", title:"Bond beam & thermal bridges", desc:"3D visualization of structures over on-site footage."}
 ];
 // clip lengths in seconds, listed here so the page does not request every video on load
-const DUR = {"varka-coffee":17, "sci-allonic":67, "sci-cosmos":61, "sci-ajinomoto":75, "sci-hybrid-bonding":64, "uba-reel":49, "divan-reel":17, "tsquad-1":23, "tsquad-2":36, "tsquad-3":28, "podcast-1":12, "podcast-2":62, "anima-vestra":17, "yasmi-teaser":13, "vaysman":13, "motion-oqla":64, "motion-paper":36, "motion-gpt":34, "ugc-ton":38, "ugc-testo":49, "ugc-fragrance":49, "ugc-haircare":49, "ugc-1":48, "ugc-top20":68, "ugc-2":34, "ugc-grwm":33, "ugc-moodboard":48, "fashion-hadid":76, "fashion-beckham":78, "fashion-birkin":81, "jewelry-zip":81, "jewelry-crown":83, "jewelry-winter-egg":79, "jewelry-lalique":73, "jewelry-serpenti":80, "jewelry-chaumet":80, "jewelry-bird":81, "jewelry-cartier":73, "expert-1":61, "expert-2":47, "korea-flights":34, "robots":78, "shrek-psy":26, "postquant":69, "stroyka-derbent":34, "clinic-endolift":122, "detailing":23, "stroy-predoplata":75, "stroy-fundament":50, "stroy-poyas":32};
+const DUR = {"fashion-diana":83, "fashion-gentle":79, "fashion-bieber":79, "vybor-dynasty":47, "vybor-3":53, "creative-malaysia":40, "varka-coffee":17, "sci-allonic":67, "sci-cosmos":61, "sci-ajinomoto":75, "sci-hybrid-bonding":64, "uba-reel":49, "divan-reel":17, "tsquad-1":23, "tsquad-2":36, "tsquad-3":28, "podcast-1":12, "podcast-2":62, "anima-vestra":17, "yasmi-teaser":13, "vaysman":13, "motion-oqla":64, "motion-paper":36, "motion-gpt":34, "ugc-ton":38, "ugc-testo":49, "ugc-fragrance":49, "ugc-haircare":49, "ugc-1":48, "ugc-top20":68, "ugc-2":34, "ugc-grwm":33, "ugc-moodboard":48, "fashion-hadid":76, "fashion-beckham":78, "fashion-birkin":81, "jewelry-zip":81, "jewelry-crown":83, "jewelry-winter-egg":79, "jewelry-lalique":73, "jewelry-serpenti":80, "jewelry-chaumet":80, "jewelry-bird":81, "jewelry-cartier":73, "expert-1":61, "expert-2":47, "korea-flights":34, "robots":78, "shrek-psy":26, "postquant":69, "stroyka-derbent":34, "clinic-endolift":122, "detailing":23, "stroy-predoplata":75, "stroy-fundament":50, "stroy-poyas":32};
 const LEVEL_BASIC = ["ugc-2","ugc-grwm","clinic-endolift","detailing"];
 const LEVEL_CUSTOM = ["anima-vestra","yasmi-teaser","vaysman"];
 const LEVELS = {
@@ -544,7 +551,7 @@ const LEVELS = {
   CUSTOM:{cls:"custom", label:"Custom", icon:'<svg viewBox="0 0 12 12"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}
 };
 const levelOf = id => LEVEL_CUSTOM.includes(id) ? LEVELS.CUSTOM : LEVEL_BASIC.includes(id) ? LEVELS.BASIC : LEVELS.PRO;
-const ORDER = ["ugc","fashion","jewelry","detailing","science","motion","show","stroy","bizpsy","brand"];
+const ORDER = ["ugc","fashion","jewelry","detailing","science","motion","creative","show","stroy","bizpsy","brand"];
 
 const grid = document.getElementById("grid");
 const filtersEl = document.getElementById("filters");
