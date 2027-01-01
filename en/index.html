@@ -262,8 +262,23 @@
   @media (hover:none){.play{opacity:1;transform:scale(.8)}}
   @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.reveal{opacity:1;transform:none}}
 </style>
+<!-- Yandex.Metrika counter -->
+<script>
+  // считаем только на живом сайте, локальный просмотр в статистику не попадает
+  if (location.hostname === "pavelskiba.github.io") {
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=116724276", "ym");
+    ym(116724276, "init", {clickmap:true, referrer:document.referrer, url:location.href, accurateTrackBounce:true, trackLinks:true});
+  }
+</script>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/116724276" style="position:absolute;left:-9999px" alt=""></div></noscript>
 
 <nav class="nav">
   <a href="#top" class="logo">SKIBA / EDITING</a>
@@ -456,7 +471,7 @@
   </div>
 </section>
 
-<footer><span>© 2026 Pavel Skiba · <a href="https://t.me/theskibap" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/79213944193" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:pavel.v.skiba@gmail.com">Email</a></span><span>Editing · Motion · Reels</span></footer>
+<footer><span>© 2026 Pavel Skiba · <a href="https://t.me/theskibap" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/79213944193" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:pavel.v.skiba@gmail.com">Email</a></span><span>This site uses <a href="https://yandex.com/legal/confidential" target="_blank" rel="noopener">Yandex Metrica</a> cookies for visitor statistics</span><span>Editing · Motion · Reels</span></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true">
   <button class="lb-close" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -616,6 +631,7 @@ function openLB(id){
   lb.classList.toggle("horizontal", !!w.wide); lb.classList.toggle("vertical", !w.wide);
   lb.classList.add("open"); document.body.style.overflow="hidden";
   lbV.currentTime=0; lbV.play().catch(()=>{});
+  goal("open_video", {"Ролики": w.title});
   document.querySelector(".hero video").pause();
 }
 function closeLB(){ lb.classList.remove("open"); lbV.pause(); lbV.removeAttribute("src"); lbV.load(); document.body.style.overflow=""; document.querySelector(".hero video").play().catch(()=>{}); }
@@ -626,6 +642,15 @@ document.getElementById("lbNext").onclick=()=>step(1);
 lb.addEventListener("click",e=>{ if(e.target===lb||e.target.classList.contains("lb-box")) closeLB(); });
 addEventListener("keydown",e=>{ if(!lb.classList.contains("open")) return; if(e.key==="Escape") closeLB(); if(e.key==="ArrowRight") step(1); if(e.key==="ArrowLeft") step(-1); });
 document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openLB(b.dataset.open));
+
+// события для Яндекс Метрики: открытые ролики и нажатия на контакты
+function goal(name, params){ if (window.ym) ym(116724276, "reachGoal", name, params); }
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]"); if (!a) return;
+  if (a.href.startsWith("https://t.me/")) goal("telegram");
+  else if (a.href.startsWith("https://wa.me/")) goal("whatsapp");
+  else if (a.href.startsWith("mailto:")) goal("email");
+});
 
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.08});
