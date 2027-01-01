@@ -609,7 +609,7 @@ ORDER.forEach(cat=>{
 const counts = {}; WORKS.forEach(w=>{ if(w.cat) counts[w.cat]=(counts[w.cat]||0)+1 });
 const total = WORKS.filter(w=>w.cat).length;
 [["all","All work",total],...ORDER.map(c=>[c,CATS[c].name,counts[c]])].forEach(([k,label,n],i)=>{
-  const b=document.createElement("button"); b.innerHTML=`${label}<sup>${n}</sup>`; if(i===0) b.className="on";
+  const b=document.createElement("button"); b.dataset.cat=k; b.innerHTML=`${label}<sup>${n}</sup>`; if(i===0) b.className="on";
   b.onclick=()=>{
     filtersEl.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
     grid.querySelectorAll(".card,.group-title").forEach(el=>el.classList.toggle("hide", k!=="all" && el.dataset.cat!==k));
@@ -631,7 +631,7 @@ function openLB(id){
   lb.classList.toggle("horizontal", !!w.wide); lb.classList.toggle("vertical", !w.wide);
   lb.classList.add("open"); document.body.style.overflow="hidden";
   lbV.currentTime=0; lbV.play().catch(()=>{});
-  goal("open_video", {"Ролики": w.title});
+  goal("open_video", {"Открытые ролики": {[STAT_CATS[w.cat] || "Шоурил"]: w.title}});
   document.querySelector(".hero video").pause();
 }
 function closeLB(){ lb.classList.remove("open"); lbV.pause(); lbV.removeAttribute("src"); lbV.load(); document.body.style.overflow=""; document.querySelector(".hero video").play().catch(()=>{}); }
@@ -645,6 +645,21 @@ document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openLB(b.datas
 
 // события для Яндекс Метрики: открытые ролики и нажатия на контакты
 function goal(name, params){ if (window.ym) ym(116724276, "reachGoal", name, params); }
+// названия разделов для статистики: одинаковые на русской и английской странице, чтобы цифры складывались
+const STAT_CATS = {show:"Шоу / подкасты", motion:"Сложный моушен", ugc:"UGC", fashion:"Fashion Reels", jewelry:"Reels для ювелира", bizpsy:"Бизнес и психология", detailing:"Видео для бизнесов и компаний", creative:"Творческие видео", science:"Наука и технологии", stroy:"Стройка"};
+function stat(params){ if (window.ym) ym(116724276, "params", params); }
+filtersEl.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (b && STAT_CATS[b.dataset.cat]) stat({"Выбрали раздел в меню": STAT_CATS[b.dataset.cat]});
+});
+// отметки времени: без них Метрика считает, что молча листавший страницу пробыл на ней 15 секунд
+const TIME_MARKS = [[30,"30 сек"],[60,"1 мин"],[90,"1,5 мин"],[120,"2 мин"],[180,"3 мин"],[240,"4 мин"],[300,"5 мин"],[420,"7 мин"],[600,"10 мин"],[900,"15 мин"],[1200,"20 мин"],[1800,"30 мин"]];
+let seenSec = 0;
+const timeTick = setInterval(() => {
+  if (document.hidden) return; // вкладка не на экране, это время не считаем
+  seenSec++;
+  if (TIME_MARKS.length && seenSec >= TIME_MARKS[0][0]) stat({"Пробыли на сайте не меньше": TIME_MARKS.shift()[1]});
+  if (!TIME_MARKS.length) clearInterval(timeTick);
+}, 1000);
 document.addEventListener("click", e => {
   const a = e.target.closest("a[href]"); if (!a) return;
   if (a.href.startsWith("https://t.me/")) goal("telegram");
