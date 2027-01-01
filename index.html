@@ -475,7 +475,8 @@ const CATS = {
   fashion:{name:"Fashion Reels", note:"Для американского блогера"},
   jewelry:{name:"Reels для ювелира", note:"Истории украшений и ювелирных домов"},
   bizpsy:{name:"Бизнес и психология", note:"Рилсы для экспертов"},
-  detailing:{name:"Эксперты, бизнес и услуги", note:"Рилсы для экспертов, компаний и сервисов"},
+  detailing:{name:"Бизнес и услуги", note:"Рилсы для компаний, клиник, кофеен и сервисов"},
+  science:{name:"Наука и технологии", note:"Контент для блогера-эксперта: роботы, чипы, космос"},
   stroy:{name:"Стройка", note:"Рилсы для строительных компаний: 3D-графика и объяснения"}
 };
 const WORKS = [
@@ -515,19 +516,24 @@ const WORKS = [
   {id:"jewelry-cartier", cat:"jewelry", title:"Браслет Cartier за $1 000 000", desc:"Эксперт в студии, архивные фото с живой камерой, аукцион Sotheby’s."},
   {id:"expert-1", cat:"bizpsy", title:"Рилс для эксперта", desc:"Субтитры по словам, мем-вставки, акценты."},
   {id:"expert-2", cat:"bizpsy", title:"Рилс для эксперта #2", desc:"Говорящая голова с вставками и анимированными титрами."},
-  {id:"korea-flights", cat:"detailing", title:"Авиабилеты в Корею", desc:"Рилс для тревел-сервиса: цены по городам, яркие титры, флаги, субтитры по словам."},
-  {id:"robots", cat:"detailing", title:"Роботы и работа будущего", desc:"Экспертный рилс: B-roll, анимированные иконки, сплит-экран, субтитры по словам."},
-  {id:"shrek-psy", cat:"detailing", title:"Психология «Шрека»", desc:"Разбор мультфильма психологом: editorial-коллажи, вырезки кадров, кинетическая типографика."},
-  {id:"postquant", cat:"detailing", title:"Постквантовая криптография", desc:"Экспертный рилс: B-roll, анимированная инфографика, сплит-экран, субтитры по словам."},
+  {id:"shrek-psy", cat:"bizpsy", title:"Психология «Шрека»", desc:"Разбор мультфильма психологом: editorial-коллажи, вырезки кадров, кинетическая типографика."},
   {id:"stroyka-derbent", cat:"detailing", title:"Самый интересный проект в Дербенте", desc:"Рилс для застройщика: ведущая на объекте, анимированный заголовок, световые переходы, субтитры, которые следуют за ведущей."},
   {id:"clinic-endolift", cat:"detailing", title:"Клиника · эндолифт", desc:"Рилс для клиники косметологии: история пациентки, процедура, результат, субтитры."},
   {id:"detailing", cat:"detailing", title:"Детейлинг-студия", desc:"Ролик для бизнеса: цифры, 3D-титры, динамичные склейки."},
+  {id:"korea-flights", cat:"detailing", title:"Авиабилеты в Корею", desc:"Рилс для тревел-сервиса: цены по городам, яркие титры, флаги, субтитры по словам."},
+  {id:"varka-coffee", cat:"detailing", title:"Кофейня Varka · розыгрыш", desc:"Рилс для кофейни в Минске: цветокоррекция, крупные титры, анимированные субтитры, стаканчики и карточка профиля."},
+  {id:"sci-allonic", cat:"science", title:"Роботы, которых плетут", desc:"Рилс о стартапе Allonic: сплит-экран, подобранный видеоряд, субтитры по словам, саунд-дизайн."},
+  {id:"robots", cat:"science", title:"Роботы и работа будущего", desc:"Экспертный рилс: B-roll, анимированные иконки, сплит-экран, субтитры по словам."},
+  {id:"sci-cosmos", cat:"science", title:"Дата-центры в космосе", desc:"Рилс об идее NVIDIA и SpaceX: космический видеоряд, логотипы, сплит-экран, субтитры по словам."},
+  {id:"sci-ajinomoto", cat:"science", title:"Что общего у «Доширака» и NVIDIA", desc:"Рилс о материале для чипов: видеоряд с производства, логотипы, сплит-экран, субтитры по словам."},
+  {id:"sci-hybrid-bonding", cat:"science", title:"Hybrid Bonding · чипы без пайки", desc:"Сложная технология простым языком: 3D-видеоряд, сплит-экран, субтитры по словам."},
+  {id:"postquant", cat:"science", title:"Постквантовая криптография", desc:"Экспертный рилс: B-roll, анимированная инфографика, сплит-экран, субтитры по словам."},
   {id:"stroy-predoplata", cat:"stroy", title:"Ремонт и предоплата", desc:"История с 3D-сценами: смета, план квартиры, переговоры."},
   {id:"stroy-fundament", cat:"stroy", title:"Какой фундамент выбрать", desc:"Интервью директора + 3D-разрез грунта и дома."},
   {id:"stroy-poyas", cat:"stroy", title:"Армопояс и мостик холода", desc:"3D-визуализация конструкций поверх съёмки на объекте."}
 ];
 // длительность роликов в секундах, прописана заранее, чтобы страница не запрашивала все видео при открытии
-const DUR = {"uba-reel":49, "divan-reel":17, "tsquad-1":23, "tsquad-2":36, "tsquad-3":28, "podcast-1":12, "podcast-2":62, "anima-vestra":17, "yasmi-teaser":13, "vaysman":13, "motion-oqla":64, "motion-paper":36, "motion-gpt":34, "ugc-ton":38, "ugc-testo":49, "ugc-fragrance":49, "ugc-haircare":49, "ugc-1":48, "ugc-top20":68, "ugc-2":34, "ugc-grwm":33, "ugc-moodboard":48, "fashion-hadid":76, "fashion-beckham":78, "fashion-birkin":81, "jewelry-zip":81, "jewelry-crown-ru":86, "jewelry-winter-egg-ru":81, "jewelry-lalique-ru":81, "jewelry-serpenti":80, "jewelry-chaumet":80, "jewelry-bird":81, "jewelry-cartier":73, "expert-1":61, "expert-2":47, "korea-flights":34, "robots":78, "shrek-psy":26, "postquant":69, "stroyka-derbent":34, "clinic-endolift":122, "detailing":23, "stroy-predoplata":75, "stroy-fundament":50, "stroy-poyas":32};
+const DUR = {"varka-coffee":17, "sci-allonic":67, "sci-cosmos":61, "sci-ajinomoto":75, "sci-hybrid-bonding":64, "uba-reel":49, "divan-reel":17, "tsquad-1":23, "tsquad-2":36, "tsquad-3":28, "podcast-1":12, "podcast-2":62, "anima-vestra":17, "yasmi-teaser":13, "vaysman":13, "motion-oqla":64, "motion-paper":36, "motion-gpt":34, "ugc-ton":38, "ugc-testo":49, "ugc-fragrance":49, "ugc-haircare":49, "ugc-1":48, "ugc-top20":68, "ugc-2":34, "ugc-grwm":33, "ugc-moodboard":48, "fashion-hadid":76, "fashion-beckham":78, "fashion-birkin":81, "jewelry-zip":81, "jewelry-crown-ru":86, "jewelry-winter-egg-ru":81, "jewelry-lalique-ru":81, "jewelry-serpenti":80, "jewelry-chaumet":80, "jewelry-bird":81, "jewelry-cartier":73, "expert-1":61, "expert-2":47, "korea-flights":34, "robots":78, "shrek-psy":26, "postquant":69, "stroyka-derbent":34, "clinic-endolift":122, "detailing":23, "stroy-predoplata":75, "stroy-fundament":50, "stroy-poyas":32};
 const LEVEL_BASIC = ["ugc-2","ugc-grwm","clinic-endolift","detailing"];
 const LEVEL_CUSTOM = ["anima-vestra","yasmi-teaser","vaysman"];
 const LEVELS = {
@@ -536,7 +542,7 @@ const LEVELS = {
   CUSTOM:{cls:"custom", label:"Индивидуально", icon:'<svg viewBox="0 0 12 12"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}
 };
 const levelOf = id => LEVEL_CUSTOM.includes(id) ? LEVELS.CUSTOM : LEVEL_BASIC.includes(id) ? LEVELS.BASIC : LEVELS.PRO;
-const ORDER = ["ugc","fashion","jewelry","detailing","motion","show","stroy","bizpsy","brand"];
+const ORDER = ["ugc","fashion","jewelry","detailing","science","motion","show","stroy","bizpsy","brand"];
 
 const grid = document.getElementById("grid");
 const filtersEl = document.getElementById("filters");
