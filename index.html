@@ -476,7 +476,7 @@ const CATS = {
   jewelry:{name:"Reels для ювелира", note:"Истории украшений и ювелирных домов"},
   bizpsy:{name:"Бизнес и психология", note:"Рилсы для экспертов"},
   detailing:{name:"Видео для бизнесов и компаний", note:"Застройщики, клиники, кофейни, бренды и сервисы"},
-  creative:{name:"Творческие видео", note:"Путешествия и атмосфера"},
+  creative:{name:"Творческие видео", note:"Сериал, путешествия и атмосфера"},
   science:{name:"Наука и технологии", note:"Контент для блогера-эксперта: роботы, чипы, космос"},
   stroy:{name:"Стройка", note:"Рилсы для строительных компаний: 3D-графика и объяснения"}
 };
@@ -535,12 +535,13 @@ const WORKS = [
   {id:"sci-hybrid-bonding", cat:"science", title:"Hybrid Bonding · чипы без пайки", desc:"Сложная технология простым языком: 3D-видеоряд, сплит-экран, субтитры по словам."},
   {id:"postquant", cat:"science", title:"Постквантовая криптография", desc:"Экспертный рилс: B-roll, анимированная инфографика, сплит-экран, субтитры по словам."},
   {id:"creative-malaysia", cat:"creative", title:"Малайзия", desc:"Тревел-ролик: города, храмы, острова, природа и ночная жизнь в динамичной нарезке."},
+  {id:"creative-treugolnik", cat:"creative", title:"Треугольник · вертикальный сериал", desc:"Игровые сцены с актёрами: монтаж диалогов, киношная цветокоррекция, музыка и работа со звуком."},
   {id:"stroy-predoplata", cat:"stroy", title:"Ремонт и предоплата", desc:"История с 3D-сценами: смета, план квартиры, переговоры."},
   {id:"stroy-fundament", cat:"stroy", title:"Какой фундамент выбрать", desc:"Интервью директора + 3D-разрез грунта и дома."},
   {id:"stroy-poyas", cat:"stroy", title:"Армопояс и мостик холода", desc:"3D-визуализация конструкций поверх съёмки на объекте."}
 ];
 // длительность роликов в секундах, прописана заранее, чтобы страница не запрашивала все видео при открытии
-const DUR = {"fashion-diana":83, "fashion-gentle":79, "fashion-bieber":79, "vybor-dynasty":47, "vybor-3":53, "creative-malaysia":40, "varka-coffee":17, "sci-allonic":67, "sci-cosmos":61, "sci-ajinomoto":75, "sci-hybrid-bonding":64, "uba-reel":49, "divan-reel":17, "tsquad-1":23, "tsquad-2":36, "tsquad-3":28, "podcast-1":12, "podcast-2":62, "anima-vestra":17, "yasmi-teaser":13, "vaysman":13, "motion-oqla":64, "motion-paper":36, "motion-gpt":34, "ugc-ton":38, "ugc-testo":49, "ugc-fragrance":49, "ugc-haircare":49, "ugc-1":48, "ugc-top20":68, "ugc-2":34, "ugc-grwm":33, "ugc-moodboard":48, "fashion-hadid":76, "fashion-beckham":78, "fashion-birkin":81, "jewelry-zip":81, "jewelry-crown-ru":86, "jewelry-winter-egg-ru":81, "jewelry-lalique-ru":81, "jewelry-serpenti":80, "jewelry-chaumet":80, "jewelry-bird":81, "jewelry-cartier":73, "expert-1":61, "expert-2":47, "korea-flights":34, "robots":78, "shrek-psy":26, "postquant":69, "stroyka-derbent":34, "clinic-endolift":122, "detailing":23, "stroy-predoplata":75, "stroy-fundament":50, "stroy-poyas":32};
+const DUR = {"creative-treugolnik":82, "fashion-diana":83, "fashion-gentle":79, "fashion-bieber":79, "vybor-dynasty":47, "vybor-3":53, "creative-malaysia":40, "varka-coffee":17, "sci-allonic":67, "sci-cosmos":61, "sci-ajinomoto":75, "sci-hybrid-bonding":64, "uba-reel":49, "divan-reel":17, "tsquad-1":23, "tsquad-2":36, "tsquad-3":28, "podcast-1":12, "podcast-2":62, "anima-vestra":17, "yasmi-teaser":13, "vaysman":13, "motion-oqla":64, "motion-paper":36, "motion-gpt":34, "ugc-ton":38, "ugc-testo":49, "ugc-fragrance":49, "ugc-haircare":49, "ugc-1":48, "ugc-top20":68, "ugc-2":34, "ugc-grwm":33, "ugc-moodboard":48, "fashion-hadid":76, "fashion-beckham":78, "fashion-birkin":81, "jewelry-zip":81, "jewelry-crown-ru":86, "jewelry-winter-egg-ru":81, "jewelry-lalique-ru":81, "jewelry-serpenti":80, "jewelry-chaumet":80, "jewelry-bird":81, "jewelry-cartier":73, "expert-1":61, "expert-2":47, "korea-flights":34, "robots":78, "shrek-psy":26, "postquant":69, "stroyka-derbent":34, "clinic-endolift":122, "detailing":23, "stroy-predoplata":75, "stroy-fundament":50, "stroy-poyas":32};
 const LEVEL_BASIC = ["ugc-2","ugc-grwm","clinic-endolift","detailing"];
 const LEVEL_CUSTOM = ["anima-vestra","yasmi-teaser","vaysman"];
 const LEVELS = {
