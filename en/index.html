@@ -22,7 +22,7 @@
   .wrap{max-width:1320px;margin:0 auto;padding:0 28px}
 
   /* nav */
-  .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;mix-blend-mode:difference}
+  .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;background:rgba(11,11,12,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   .logo{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:.02em}
   .nav ul{display:flex;gap:26px;list-style:none;font-size:14px}
   .nav a:hover{opacity:.6}
@@ -82,7 +82,7 @@
   .ch:hover .arrow{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:rotate(-45deg)}
 
   /* filters */
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px;position:sticky;top:64px;z-index:20;padding:10px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px;position:sticky;top:58px;z-index:20;padding:10px 0;background:linear-gradient(var(--bg) 90%,transparent)}
   .filters button{padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:#c9c7c2;transition:.2s}
   .filters button:hover{border-color:#55555b}
   .filters button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
@@ -201,10 +201,10 @@
     .nav ul{display:flex;gap:0}
     .nav ul li{display:none}
     .nav ul li:has(.lang){display:block}
-    .nav{mix-blend-mode:normal;padding:14px 18px;background:rgba(11,11,12,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .nav{padding:14px 18px;background:rgba(11,11,12,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
     .wrap{padding:0 18px}
     h2{font-size:clamp(28px,8.5vw,44px)}
-    .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;top:52px}
+    .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;top:46px}
     .filters::-webkit-scrollbar{display:none}
     .filters button{flex:none;padding:8px 14px;font-size:13px}
     .hero-row p{font-size:16px}
